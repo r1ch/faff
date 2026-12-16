@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Oh My Faff.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#cfe3f5">
+  <style>
+    :root {
+      --sky1: #9cc6ec; --sky2: #e7f1fb; --snow: #f7fafd; --snow2: #e6eef7; --ink: #17202b; --muted: #5b6b7d;
+      --green: #2f9e44; --blue: #1c64d4; --red: #d62b2b; --black: #1a1d22; --post: #6b4b2e; --amber: #f0a500;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { background: var(--snow); }
+    body { margin: 0; font: 16px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--snow); overflow-x: hidden; }
+
+    /* summit */
+    header { position: relative; height: calc(230px + env(safe-area-inset-top)); background: linear-gradient(var(--sky1), var(--sky2) 70%, var(--snow)); overflow: hidden; }
+    header svg { position: absolute; inset: auto 0 0 0; width: 100%; height: 120px; }
+    header h1, header p { z-index: 1; }
+    header h1 { position: relative; margin: 0; padding: calc(18px + env(safe-area-inset-top)) 16px 0; font: italic 700 30px/1.1 Georgia, "Times New Roman", serif; color: #0d2a4a; letter-spacing: .3px; }
+    header p { position: relative; margin: 4px 16px 0; color: #24476d; font-size: 14px; }
+
+    /* the run */
+    #run { position: relative; padding: 0 16px 40px; max-width: 520px; margin: 0 auto; }
+    #tracks { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; overflow: visible; }
+    .stage { position: relative; padding-top: 110px; opacity: 1; transition: opacity .35s ease; }
+    .stage:first-child { padding-top: 6px; }
+    .stage.hidden { opacity: 0; }
+    .post { position: absolute; left: 50%; width: 10px; margin-left: -5px; top: 110px; bottom: -24px; background: linear-gradient(90deg, #4f361f, var(--post) 40%, #8a6440); border-radius: 3px; }
+    .stage:first-child .post { top: 6px; }
+    .board { position: relative; margin: 0 auto 10px; max-width: 330px; background: #fff; border: 3px solid #0d2a4a; border-radius: 8px; padding: 10px 14px; font-weight: 700; font-size: 18px; text-align: center; box-shadow: 0 3px 0 rgba(13,42,74,.25); }
+    .board small { display: block; font-weight: 600; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .planks { position: relative; display: flex; flex-direction: column; gap: 8px; }
+    .plank { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; width: calc(100% - 22px); border: 0; padding: 9px 30px 9px 12px; color: #fff; font-family: inherit; font-weight: 600; font-size: 16px; line-height: 1.25; text-align: left; cursor: pointer; background: var(--c); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); transition: filter .2s, opacity .3s, transform .15s; }
+    .plank.l { align-self: flex-end; padding: 9px 12px 9px 30px; flex-direction: row-reverse; text-align: right; clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 50%); }
+    .plank:active { transform: scale(.98); }
+    .plank:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+    .plank .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: var(--c); display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+    .plank span:last-child { flex: 1; }
+    .planks.done .plank:not(.picked) { opacity: .28; filter: grayscale(.7); }
+    .planks.done .plank.picked { box-shadow: none; filter: drop-shadow(0 0 0 #fff); }
+    .planks.done .plank.picked::after { content: "✓"; position: absolute; top: 50%; transform: translateY(-50%); font-weight: 800; }
+    .plank.picked::after { right: 26px; } .plank.l.picked::after { right: auto; left: 26px; }
+
+    /* the bottom */
+    .end { padding-top: 120px; text-align: center; }
+    .verdict { position: relative; margin: 0 auto; max-width: 360px; border-radius: 12px; padding: 18px 16px 16px; color: #fff; background: var(--c); box-shadow: 0 6px 20px rgba(10,30,60,.22); }
+    .verdict.danger { background: repeating-linear-gradient(45deg, #111 0 18px, #f2c200 18px 36px); padding: 10px; }
+    .verdict.danger .inner { background: #111; border-radius: 6px; padding: 14px 12px; }
+    .verdict .place { font: italic 600 14px Georgia, serif; opacity: .85; }
+    .verdict h2 { margin: 4px 0 6px; font-size: 28px; line-height: 1.1; }
+    .verdict p { margin: 0; font-size: 17px; }
+    .actions { display: flex; gap: 10px; justify-content: center; margin: 18px 0 0; flex-wrap: wrap; }
+    .actions button { min-height: 46px; padding: 0 18px; border-radius: 23px; border: 2px solid #0d2a4a; background: #fff; color: #0d2a4a; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+    .actions button.primary { background: #0d2a4a; color: #fff; }
+    .stats { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+    #skier { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; pointer-events: none; z-index: 3; }
+    .flake { position: fixed; top: -10px; width: 6px; height: 6px; border-radius: 50%; background: #fff; pointer-events: none; z-index: 5; box-shadow: 0 0 2px rgba(0,40,90,.3); }
+    @media (prefers-reduced-motion: reduce) { .stage, .plank { transition: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Oh My Faff.</h1>
+    <p>Piste du Faff · pick your line at each junction.<br>Colour = how far to the verdict. Tap a sign behind you to change your line.</p>
+    <svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 110 L40 70 L70 92 L120 30 L150 62 L175 45 L215 96 L260 24 L300 80 L330 58 L400 100 L400 150 L0 150Z" fill="#b9cde2"/>
+      <path d="M120 30 L135 47 L127 46 L120 55 L112 47 L104 49Z M260 24 L276 44 L266 41 L259 52 L250 43 L243 45Z" fill="#fff"/>
+      <path d="M0 130 L60 98 L110 118 L170 84 L230 120 L290 92 L340 112 L400 96 L400 150 L0 150Z" fill="#dfe9f4"/>
+      <path d="M0 150 L0 140 Q200 118 400 140 L400 150Z" fill="#f7fafd"/>
+    </svg>
+  </header>
+  <main id="run" aria-live="polite">
+    <svg id="tracks" aria-hidden="true"></svg>
+    <svg id="skier" viewBox="-17 -17 34 34" aria-hidden="true">
+      <g id="skierBody">
+        <rect x="-3" y="-15" width="3" height="30" rx="1.5" fill="#1a1d22" transform="rotate(-8)"/>
+        <rect x="3" y="-15" width="3" height="30" rx="1.5" fill="#1a1d22" transform="rotate(-8)"/>
+        <ellipse cx="1.5" cy="0" rx="7" ry="6" fill="#d62b2b"/>
+        <circle cx="1.5" cy="5" r="4" fill="#f2c200"/>
+        <path d="M-6 -3 L-12 7 M9 -3 L14 7" stroke="#555" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </main>
+
+  <script type="module">
+    import Q from "./js/questions.js";
+
+    const PLACES = { "james": "Lac du Faff", "not-faff": "Bar de l'Après", "faff": "Combe du Faff", "non-parallel-faff": "Couloir de la Mort",
+      "you-know": "Trou de la Honte", "not-team": "Vallon du Solitaire", "potential": "Col du Hmm", "faff-avoidance": "Pic de l'Illumination" };
+    const JUNCTIONS = ["Col du Départ", "Carrefour des Excuses", "Croix des Fixations", "Poste du Maintenant", "Pas de la Promesse",
+      "Replat du Pipi", "Plateau Essentiel", "Bosse du Doute", "Balcon du Plan", "Télésiège de Réflexion", "Chalet d'Attente"];
+    const run = document.getElementById("run"), tracks = document.getElementById("tracks"), skier = document.getElementById("skier");
+    const NS = "http://www.w3.org/2000/svg", reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // difficulty of a branch = how many more questions before you know (green: straight to a verdict … black: 3+)
+    const steps = {}; const stepsTo = k => { if (!Q[k] || !Q[k].answers) return 0; if (steps[k] != null) return steps[k]; steps[k] = 9; return steps[k] = 1 + Math.min(...Q[k].answers.map(a => stepsTo(a.next))); };
+    const COLS = ["var(--green)", "var(--blue)", "var(--red)", "var(--black)"];
+    const keysInOrder = Object.keys(Q);
+
+    let path = [];          // [{key, pick}] – the run so far
+    let animating = false;
+
+    function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+    function stageFor(key, idx) {
+      const q = Q[key];
+      if (!q.answers) return endFor(key);
+      const s = el("section", "stage"); s.dataset.idx = idx;
+      s.append(el("div", "post"));
+      const b = el("div", "board"); b.append(el("small", null, JUNCTIONS[keysInOrder.indexOf(key) % JUNCTIONS.length]), document.createTextNode(q.text)); s.append(b);
+      const pl = el("div", "planks"); pl.setAttribute("role", "group"); pl.setAttribute("aria-label", q.text);
+      q.answers.forEach((a, i) => {
+        const p = el("button", "plank" + (i % 2 ? " l" : "")); p.type = "button";
+        p.style.setProperty("--c", COLS[Math.min(3, stepsTo(a.next))]);
+        p.append(el("span", "n", i + 1), el("span", null, a.text));
+        p.addEventListener("click", () => choose(idx, i));
+        pl.append(p);
+      });
+      s.append(pl);
+      return s;
+    }
+
+    function endFor(key) {
+      const q = Q[key], s = el("section", "stage end"); s.dataset.type = q.type;
+      const v = el("div", "verdict " + q.type); v.style.setProperty("--c", q.type === "success" ? "var(--green)" : "var(--amber)");
+      const inner = el("div", "inner");
+      inner.append(el("div", "place", (q.type === "success" ? "▼ You've arrived at " : q.type === "danger" ? "⚠ Danger · " : "◆ ") + (PLACES[key] || "the bottom")), el("h2", null, q.answer), el("p", null, q.text));
+      v.append(inner); s.append(v);
+      const acts = el("div", "actions");
+      const again = el("button", "primary", "🚡 Lift back up"); again.type = "button"; again.addEventListener("click", restart);
+      acts.append(again);
+      if (navigator.share) { const sh = el("button", null, "Share"); sh.type = "button"; sh.addEventListener("click", () => navigator.share({ title: "Oh My Faff.", text: `${q.answer} – ${q.text}`, url: location.href }).catch(() => {})); acts.append(sh); }
+      s.append(acts);
+      s.append(el("div", "stats", `${path.length} junction${path.length === 1 ? "" : "s"} · verdict reached at ${PLACES[key] || "the bottom"}`));
+      return s;
+    }
+
+    // ---- geometry: tracks from the chosen plank tip down to the next post ------------------------------------
+    const off = (e) => { const r = e.getBoundingClientRect(), R = run.getBoundingClientRect(); return { x: r.left - R.left, y: r.top - R.top, w: r.width, h: r.height }; };
+    function legPath(i) {
+      const st = run.querySelectorAll(".stage"), from = st[i], to = st[i + 1]; if (!from || !to) return null;
+      const pk = from.querySelectorAll(".plank")[path[i].pick], p = off(pk), cx = run.clientWidth / 2, stack = off(from.querySelector(".planks"));
+      const left = pk.classList.contains("l"), sx = left ? p.x + 24 : p.x + p.w - 24, sy = stack.y + stack.h + 8;   // leave from under the stack, on the arrow's side
+      const target = to.classList.contains("end") ? to.querySelector(".verdict") : to.querySelector(".board"), t = off(target);
+      const ex = cx, ey = t.y - 4, side = left ? 1 : -1, w = run.clientWidth;
+      const drop = Math.max(40, ey - sy), mid = sy + drop * 0.5;
+      const swing = Math.min(w * 0.36, 150);
+      // carve: out to the side the arrow points, round the bottom of the planks, swing across, finish at the next board
+      return `M${sx},${sy} C${sx},${sy + drop * 0.25} ${cx - side * swing},${mid - drop * 0.2} ${cx - side * swing * 0.15},${mid} S${ex + side * swing * 0.5},${ey - 22} ${ex},${ey}`;
+    }
+    function drawTracks(upto = path.length) {
+      tracks.setAttribute("height", run.scrollHeight); tracks.style.height = run.scrollHeight + "px";
+      tracks.replaceChildren();
+      decorate();
+      for (let i = 0; i < upto; i++) addTrack(i);
+    }
+    function addTrack(i, progress = 1) {
+      const d = legPath(i); if (!d) return null;
+      const g = document.createElementNS(NS, "g");
+      const groom = document.createElementNS(NS, "path"); groom.setAttribute("d", d); groom.setAttribute("fill", "none"); groom.setAttribute("stroke", "#e9f0f8"); groom.setAttribute("stroke-width", "26"); groom.setAttribute("stroke-linecap", "round");
+      const ski = document.createElementNS(NS, "path"); ski.setAttribute("d", d); ski.setAttribute("fill", "none"); ski.setAttribute("stroke", "#9fb4cc"); ski.setAttribute("stroke-width", "1.6"); ski.setAttribute("stroke-dasharray", "1 0");
+      const ski2 = ski.cloneNode(); ski2.setAttribute("transform", "translate(5,0)");
+      g.append(groom, ski, ski2); tracks.append(g);
+      const len = ski.getTotalLength();
+      [groom, ski, ski2].forEach(p => { p.style.strokeDasharray = len; p.style.strokeDashoffset = len * (1 - progress); });
+      return { g, len, paths: [groom, ski, ski2], ski };
+    }
+    // pines along the edges and a few moguls; deterministic so redraws don't shuffle the forest
+    function decorate() {
+      let a = 1337; const r = () => ((a = Math.imul(a ^ a >>> 15, 0x2c1b3c6d) + 0x6D2B79F5 | 0) >>> 0) / 4294967296;
+      const W = run.clientWidth, H = run.scrollHeight;
+      for (let y = 30; y < H - 20; y += 34 + r() * 40) for (const side of [0, 1]) {
+        if (r() < 0.35) continue;
+        const x = side ? W - 6 - r() * 14 : 6 + r() * 14, s = 9 + r() * 8;
+        const t = document.createElementNS(NS, "path");
+        t.setAttribute("d", `M${x},${y - s * 1.7} L${x + s * 0.7},${y} L${x - s * 0.7},${y}Z M${x - 1.2},${y} h2.4 v${s * 0.35} h-2.4Z`);
+        t.setAttribute("fill", r() < 0.5 ? "#2e5d48" : "#3b6f57"); t.setAttribute("opacity", ".85"); tracks.append(t);
+      }
+      for (let i = 0; i < H / 90; i++) { const m = document.createElementNS(NS, "ellipse"); m.setAttribute("cx", 30 + r() * (W - 60)); m.setAttribute("cy", r() * H); m.setAttribute("rx", 14 + r() * 10); m.setAttribute("ry", 4); m.setAttribute("fill", "#e3ebf4"); tracks.append(m); }
+    }
+
+    // ---- interaction --------------------------------------------------------------------------------------
+    function stages() { return [...run.querySelectorAll(".stage")]; }
+    function choose(idx, pick) {
+      if (animating) return;
+      const key = idx ? Q[path[idx - 1].key].answers[path[idx - 1].pick].next : "start";
+      path = path.slice(0, idx); path.push({ key, pick });
+      stages().slice(idx + 1).forEach(s => s.remove());
+      const cur = stages()[idx], pl = cur.querySelector(".planks");
+      pl.classList.add("done"); pl.querySelectorAll(".plank").forEach((p, i) => { p.classList.toggle("picked", i === pick); p.setAttribute("aria-pressed", i === pick); });
+      const next = Q[key].answers[pick].next;
+      const ns = stageFor(next, idx + 1); ns.classList.add("hidden"); run.append(ns);
+      drawTracks(idx);
+      ride(idx, ns);
+      history.replaceState(null, "", "#" + path.map(p => p.pick + 1).join(""));
+    }
+
+    function ride(i, ns) {
+      const t = addTrack(i, 0); if (!t) { ns.classList.remove("hidden"); return; }
+      animating = true; skier.style.opacity = 1;
+      const dur = reduced ? 1 : Math.min(1800, 500 + t.len * 1.6), t0 = performance.now(), y0 = scrollY;
+      const step = now => {
+        const f = Math.min(1, (now - t0) / dur), e = f < .5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2;
+        t.paths.forEach(p => p.style.strokeDashoffset = t.len * (1 - e));
+        const P = t.ski.getPointAtLength(t.len * e), P0 = t.ski.getPointAtLength(Math.max(0, t.len * e - 3)), P2 = t.ski.getPointAtLength(Math.min(t.len, t.len * e + 3));
+        const ang = Math.atan2(P2.y - P0.y, P2.x - P0.x) * 180 / Math.PI - 90;
+        skier.style.transform = `translate(${P.x + 2.5}px,${P.y}px) rotate(${ang}deg)`;
+        const R = run.getBoundingClientRect(), want = R.top + scrollY + P.y - innerHeight * 0.4;
+        if (!reduced) window.scrollTo(0, Math.max(y0, want));
+        if (f > 0.55) ns.classList.remove("hidden");
+        if (f < 1) requestAnimationFrame(step);
+        else { animating = false; ns.classList.remove("hidden"); arrive(ns); }
+      };
+      requestAnimationFrame(step);
+    }
+
+    function arrive(ns) {
+      const target = ns.querySelector(".board, .verdict");
+      if (reduced) target.scrollIntoView({ block: "center" });
+      else window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - innerHeight * 0.18, behavior: "smooth" });
+      const first = ns.querySelector(".plank, .actions button"); first && first.focus({ preventScroll: true });
+      if (ns.classList.contains("end") && !reduced) celebrate(ns.dataset.type);
+    }
+
+    function celebrate(type) {
+      const n = type === "success" ? 60 : 24;
+      for (let i = 0; i < n; i++) {
+        const f = el("div", "flake"); f.style.left = Math.random() * 100 + "vw";
+        if (type !== "success") { f.style.background = "#6b7b8d"; }
+        document.body.append(f);
+        const dx = (Math.random() - .5) * 80, d = 1800 + Math.random() * 1800;
+        f.animate([{ transform: "translate(0,0)" }, { transform: `translate(${dx}px, ${innerHeight + 20}px)` }], { duration: d, delay: Math.random() * 600, easing: "ease-in" }).onfinish = () => f.remove();
+      }
+    }
+
+    function restart() {
+      path = [];
+      stages().forEach(s => s.remove());
+      skier.style.opacity = 0;
+      run.append(stageFor("start", 0));
+      drawTracks(0);
+      history.replaceState(null, "", location.pathname);
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    }
+
+    // replay a run from the URL (#2153 = answers 2, 1, 5, 3) without animation – shareable links
+    function replay(code) {
+      restart();
+      let key = "start", idx = 0;
+      for (const ch of code) {
+        const pick = +ch - 1, q = Q[key]; if (!q?.answers || !q.answers[pick]) break;
+        path[idx] = { key, pick };
+        const pl = stages()[idx].querySelector(".planks"); pl.classList.add("done");
+        pl.querySelectorAll(".plank").forEach((p, i) => p.classList.toggle("picked", i === pick));
+        key = q.answers[pick].next; idx++;
+        run.append(stageFor(key, idx));
+        if (!Q[key].answers) break;
+      }
+      path = path.slice(0, idx);
+      drawTracks(idx);
+      parkSkier();
+    }
+    // put the skier at the end of the last track (after a replay or a rotation)
+    function parkSkier() {
+      const leg = tracks.querySelectorAll("g"), last = leg[leg.length - 1]?.querySelector("path:nth-child(2)");
+      if (!last) { skier.style.opacity = 0; return; }
+      const L = last.getTotalLength(), P = last.getPointAtLength(L), P0 = last.getPointAtLength(Math.max(0, L - 3));
+      skier.style.opacity = 1; skier.style.transform = `translate(${P.x + 2.5}px,${P.y}px) rotate(${Math.atan2(P.y - P0.y, P.x - P0.x) * 180 / Math.PI - 90}deg)`;
+    }
+
+    let rw = 0;
+    addEventListener("resize", () => { if (run.clientWidth === rw) return; rw = run.clientWidth; if (!animating) { drawTracks(path.length); parkSkier(); } });
+    const code = location.hash.slice(1).replace(/\D/g, "");
+    if (code) replay(code); else restart();
+    rw = run.clientWidth;
+  </script>
+</body>
+</html>
