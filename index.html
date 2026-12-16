@@ -1,9 +1,17 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
     <head>
+        <meta charset="utf-8">
         <title>Oh My Faff.</title>
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
         <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+        <style>
+            @media (max-width: 575.98px) {
+                .col-form-label { font-weight: 600; padding-bottom: .25rem; }
+                .custom-radio { padding-top: .3rem; padding-bottom: .3rem; }
+            }
+        </style>
     </head>
     <body>
         <div id="app">
@@ -203,21 +211,21 @@
                     }
                 },
                 template : `
-                <div class = "container">
+                <div class = "container py-3">
                     <form>
                         <div class="form-group row" v-for = "(question, qIndex) in interview">
                             <div class="alert col-12" :class="'alert-'+question.type" v-if="!question.answers">
                                 <h5>{{question.answer}}</h5>
                                 {{question.text}}
                             </div>
-                            <label :for="'label_'+qIndex" class="col-4 col-form-label" :class="{'pt-0': question.answers.length<=2}" v-if = "question.answers">{{question.text}}</label> 
-                            <div class="col-8" v-if = "question.answers && question.answers.length<=2" :id="'label_'+qIndex">
+                            <label :for="'label_'+qIndex" class="col-12 col-sm-4 col-form-label" :class="{'pt-0': question.answers.length<=2}" v-if = "question.answers">{{question.text}}</label> 
+                            <div class="col-12 col-sm-8" v-if = "question.answers && question.answers.length<=2" :id="'label_'+qIndex">
                             <div class="custom-control custom-radio" v-for = "(answer, aIndex) in question.answers">
                                 <input @change = "choose(qIndex,answer.next)" :name="'radio_'+qIndex" :id="'radio_'+qIndex+'_'+aIndex" type="radio" class="custom-control-input" :value="answer.next"> 
                                 <label :for="'radio_'+qIndex+'_'+aIndex" class="custom-control-label">{{answer.text}}</label>
                             </div>
                             </div>
-                            <div class="col-8" v-if = "question.answers && question.answers.length>2">
+                            <div class="col-12 col-sm-8" v-if = "question.answers && question.answers.length>2">
                             <select :id="'label_'+qIndex" name="select" class="custom-select" @input="choose(qIndex,$event.target.value)">
                                 <option selected disabled v-if="!question.answered"></option>
                                 <option  v-for = "answer in question.answers" :value="answer.next">{{answer.text}}</option>
