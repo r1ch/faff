@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>On the Electrodynamics of Christmas: E = mc² was XM²AS all along · faffi.ng</title>
+<meta name="description" content="A rigorous proof, via Lorentz contraction, dimensional analysis and the fact that time is money, that Einstein's E = mc² is a misprint for XM²AS. Has not survived peer review.">
+<link rel="canonical" href="https://faffi.ng/xmas/physics/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="faffi.ng">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1a17">
+<meta name="format-detection" content="telephone=no">
+
+<!-- Open Graph: Telegram, WhatsApp, iMessage, Slack, Facebook, LinkedIn, Discord -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="faffi.ng">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://faffi.ng/xmas/physics/">
+<meta property="og:title" content="On the Electrodynamics of Christmas">
+<meta property="og:description" content="A proof that E = mc² was XM²AS all along. Lorentz contraction, dimensional analysis, and time is money. Referee 2 is not happy.">
+<meta property="og:image" content="https://faffi.ng/xmas/og-physics.jpg?v=1">
+<meta property="og:image:secure_url" content="https://faffi.ng/xmas/og-physics.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A scientific paper titled “On the Electrodynamics of Christmas” showing E = mc² ⟹ XM²AS">
+
+<!-- Twitter / X, and Telegram's large-image hint -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="On the Electrodynamics of Christmas">
+<meta name="twitter:description" content="A proof that E = mc² was XM²AS all along. Referee 2 is not happy.">
+<meta name="twitter:image" content="https://faffi.ng/xmas/og-physics.jpg?v=1">
+<meta name="twitter:image:alt" content="E = mc² ⟹ XM²AS">
+
+<!-- Icons -->
+<link rel="icon" href="/xmas/favicon.ico?v=1" sizes="48x48">
+<link rel="icon" href="/xmas/favicon.svg?v=1" type="image/svg+xml">
+<link rel="icon" href="/xmas/favicon-32.png?v=1" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/xmas/apple-touch-icon.png?v=1" sizes="180x180">
+<link rel="manifest" href="/xmas/site.webmanifest?v=3">
+<meta name="apple-mobile-web-app-title" content="XM²AS">
+<meta name="application-name" content="XM²AS">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"On the Electrodynamics of Christmas","alternativeHeadline":"A proof that E = mc² was XM²AS all along","url":"https://faffi.ng/xmas/physics/","inLanguage":"en-GB","datePublished":"2026-12-25","genre":"Satire","author":{"@type":"Organization","name":"The faffi.ng Court of Christmas, Physics Division"},"image":"https://faffi.ng/xmas/og-physics.jpg","isPartOf":{"@id":"https://faffi.ng/#site"},"citation":["A. Einstein, Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?, Annalen der Physik 18 (1905) 639","B. Franklin, Advice to a Young Tradesman (1748)","1 Timothy 6:10","H. A. Lorentz, Electromagnetic phenomena in a system moving with any velocity smaller than that of light (1904)","E. Noether, Invariante Variationsprobleme (1918)"]}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/xmas/xmas.css?v=4">
+<style>
+:root { --ink: #1e1b16; --ink-2: #4a443a; --paper-c: #f7f1e3; --paper-edge: #e8dfca; --pen: #c62828; --rule-c: #d9cfb8; }
+.sheet-wrap { padding: 26px 0 40px; }
+.sheet {
+  position: relative; margin: 0 auto; max-width: 1000px;
+  background:
+    radial-gradient(1200px 600px at 20% 0%, rgba(255,255,255,.55), transparent 60%),
+    linear-gradient(180deg, var(--paper-c), #f1e9d6);
+  color: var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(0,0,0,.2), inset 0 0 120px rgba(160,130,80,.12);
+  padding: clamp(26px, 6vw, 64px) clamp(20px, 6vw, 72px) clamp(30px, 6vw, 64px);
+  font-family: "STIX Two Text", "Times New Roman", serif;
+  font-size: clamp(16.5px, 1.9vw, 18.5px);
+  line-height: 1.6;
+}
+@media (min-width: 1080px) { .sheet { padding-right: 300px; } }
+.sheet a { color: #8a1c1c; }
+.ident { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font: 500 12.5px/1.4 "Inter", sans-serif; color: var(--ink-2); letter-spacing: .02em; border-bottom: 1px solid var(--rule-c); padding-bottom: 12px; }
+.ident b { color: var(--ink); font-weight: 700; }
+.stampbox {
+  position: absolute; top: 22px; right: 26px; transform: rotate(8deg);
+  font: 700 12px/1.1 "Inter", sans-serif; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--pen); border: 2px solid var(--pen); border-radius: 6px; padding: 8px 10px; opacity: .8; text-align: center;
+}
+@media (max-width: 700px) { .stampbox { position: static; display: inline-block; margin: 14px 0 0; transform: rotate(-3deg); } }
+.sheet h1 {
+  font-family: "STIX Two Text", serif; font-weight: 700; letter-spacing: -.01em;
+  font-size: clamp(30px, 5.4vw, 50px); line-height: 1.08; margin: 34px 0 8px; color: var(--ink); text-wrap: balance;
+}
+.sheet .sub { font-style: italic; font-size: clamp(18px, 2.6vw, 23px); color: var(--ink-2); margin: 0 0 22px; }
+.authors { font-variant: small-caps; letter-spacing: .04em; font-size: 1.05em; }
+.affil { font-size: .88em; color: var(--ink-2); font-style: italic; }
+.dates { font: 500 12.5px/1.5 "Inter", sans-serif; color: var(--ink-2); margin-top: 10px; }
+.abstract { margin: 28px 0 10px; padding: 18px 22px; border-left: 3px solid var(--ink); background: rgba(255,255,255,.4); }
+.abstract b { font-variant: small-caps; letter-spacing: .06em; }
+.sheet h2 {
+  font-family: "STIX Two Text", serif; font-weight: 700; font-size: 1.25em; letter-spacing: 0;
+  margin: 36px 0 10px; color: var(--ink); line-height: 1.25;
+}
+.sheet h2 .n { display: inline-block; min-width: 1.8em; }
+.sheet p { margin: 0 0 14px; text-wrap: pretty; }
+.sheet .mi { font-style: italic; }
+.sheet sup.fn { font: 600 .62em/1 "Inter", sans-serif; color: #8a1c1c; margin-left: 1px; }
+.eq {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
+  margin: 18px 0; padding: 8px 0;
+}
+.eq .f { text-align: center; font-size: 1.28em; font-style: italic; white-space: nowrap; overflow-x: auto; }
+.eq .f .u { font-style: normal; }
+.eq .no { color: var(--ink-2); font-style: normal; font-size: .95em; }
+.eq.big .f { font-size: clamp(30px, 6vw, 46px); }
+.eq .f .gold { color: #9c6b00; }
+.eq .f .red { color: var(--pen); }
+.eq .f .strike { text-decoration: line-through; text-decoration-color: var(--pen); text-decoration-thickness: 2px; color: var(--ink-2); }
+.eq .f .implies { font-style: normal; padding: 0 .35em; color: var(--ink-2); }
+/* referee 2's red pen */
+aside.ref {
+  font-family: "Caveat", "Comic Sans MS", cursive; color: var(--pen); font-size: 21px; line-height: 1.12;
+  transform: rotate(-1.6deg); margin: -4px 0 16px 14px; padding-left: 12px; border-left: 2px solid rgba(198,40,40,.5);
+}
+aside.ref b { font-weight: 700; }
+aside.ref .rep { display: block; color: #1f4e8c; margin-top: 4px; }
+@media (min-width: 1080px) {
+  aside.ref { float: right; clear: right; width: 220px; margin: -10px -270px 14px 0; border-left: 0; padding-left: 0; }
+}
+.widget {
+  clear: both;
+  margin: 22px 0 26px; padding: 18px 20px; border-radius: 10px;
+  background: #fffaf0; border: 1px solid var(--paper-edge); box-shadow: 0 1px 0 rgba(0,0,0,.04);
+  font-family: "Inter", sans-serif; font-size: 14.5px; color: var(--ink);
+}
+.widget .wt { font: 700 11px/1 "Inter", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 12px; }
+.widget input[type=range] { width: 100%; accent-color: #9e1f2a; }
+.widget .row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.widget output { font: 700 15px/1.2 "Inter", sans-serif; font-variant-numeric: tabular-nums; }
+.lw { height: 92px; display: grid; place-items: center; overflow: hidden; margin: 6px 0 10px; }
+.lw span {
+  display: inline-block; font: 800 clamp(34px, 9vw, 64px)/1 "Fraunces", serif; letter-spacing: .02em;
+  transform-origin: center; transition: transform .12s linear, color .3s ease;
+  white-space: nowrap; color: var(--ink);
+}
+.lw span.xm { color: #9e1f2a; letter-spacing: .04em; }
+.big-out { font: 700 clamp(22px, 4vw, 30px)/1.15 "STIX Two Text", serif; margin: 10px 0 4px; }
+.muted { color: var(--ink-2); }
+.footnotes, .refs { font-size: .86em; color: var(--ink-2); border-top: 1px solid var(--rule-c); margin-top: 34px; padding-top: 14px; clear: both; }
+.footnotes ol, .refs ol { padding-left: 1.4em; margin: 6px 0 0; }
+.footnotes li, .refs li { margin-bottom: 6px; }
+.refs h3, .footnotes h3 { font: 700 12px/1 "Inter", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
+.qed { text-align: right; font-size: 1.3em; }
+.back { text-align: center; margin-top: 28px; }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<nav class="top" aria-label="Pages">
+  <div class="wrap">
+    <a class="brand" href="/xmas/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="25" y="5" width="14" height="10" rx="2.5" fill="#d9b25a"/><path d="M32 14c10.5 0 17 10 17 22.5C49 48 41.5 58 32 58S15 48 15 36.5C15 24 21.5 14 32 14z" fill="#e0414b"/></svg><span class="bt">faffi.ng/xmas</span></a>
+    <div class="links"><a href="/xmas/">Rulings</a><a href="/xmas/test/">Test</a><a href="/xmas/physics/" aria-current="page">Physics</a></div>
+  </div>
+</nav>
+
+<main class="sheet-wrap">
+  <div class="wrap">
+    <article class="sheet">
+      <div class="ident"><span><b>faffXiv:2612.25001</b> [festive-ph]</span><span>25 Dec 2026</span></div>
+      <div class="stampbox">Rejected<br>Referee 2</div>
+
+      <h1>On the Electrodynamics of Christmas</h1>
+      <p class="sub">or, a proof that <span class="mi">E</span> = <span class="mi">mc</span><sup>2</sup> was XM<sup>2</sup>AS all along</p>
+      <div class="authors">The faffi.ng Court of Christmas</div>
+      <div class="affil">Physics Division (est. this afternoon)</div>
+      <div class="dates">Received 24 December 2026 · Accepted 25 December 2026, under protest</div>
+
+      <div class="abstract">
+        <b>Abstract.</b> Einstein's 1905 result<sup class="fn">[1]</sup>, <span class="mi">E</span> = <span class="mi">mc</span><sup>2</sup>, is widely held to relate energy to mass. We show that it is in fact a transcription error for XM<sup>2</sup>AS, the purist criterion for a Christmas film. Our proof uses only the most rigorous tools available to us: Lorentz contraction, dimensional analysis, the observation that time is money, and a reading of the Bible that skips three words. We further explain why Christmas arrives faster every year, why the last week of Advent lasts a month, and how Santa gets round the whole world in one night.
+      </div>
+
+      <h2><span class="n">1</span>Introduction</h2>
+      <p>The court has ruled that a Christmas film must pass four tests, spelling XMAS: an e<b>X</b>istential threat, Christmas <b>M</b>entioned by name, set <b>A</b>t Christmas, and Christmas <b>S</b>aved. The purist standard adds a fifth, the Man Himself, which is also an M. Two Ms make M<sup>2</sup>, so the purist word is XM<sup>2</sup>AS.</p>
+      <p>Critics have called the squared M "a cheat", "a pun" and "not how exponents work". In this paper we show it is none of these things. It is <em>physics</em>.</p>
+
+      <h2><span class="n">2</span>Derivation</h2>
+      <p>We begin with the most famous equation in history:</p>
+      <div class="eq"><div class="f"><i>E</i> = <i>mc</i><sup>2</sup></div><div class="no">(1)</div></div>
+
+      <aside class="ref"><b>Referee 2:</b> E is energy. <span class="rep">Authors: have you met a child at 6am on Christmas morning?</span></aside>
+      <p>At Christmas, all energy is excitement. We therefore adopt festive units, in which <i>E</i> ≡ X, the e<b>X</b>citement of one child at 6am on the 25th. (One X is roughly the energy released when a stocking is found to contain a satsuma <em>and</em> chocolate coins.)</p>
+      <div class="eq"><div class="f">X = <i>mc</i><sup>2</sup></div><div class="no">(2)</div></div>
+
+      <aside class="ref"><b>Referee 2:</b> There is no "conservation of squares". <span class="rep">Authors: there is now.</span></aside>
+      <p>Next, the mass. Einstein writes a small <i>m</i> because in 1905 he was working in a patent office in Bern, and nobody in a patent office has seen the Man Himself. At Christmas the mass is Santa's, <b>M</b>, and the court counts him twice. By Noether's theorem<sup class="fn">[5]</sup>, in a misreading we will defend to the end, the square is conserved: it cannot be created or destroyed, only moved. It migrates from the lightest thing in the equation to the heaviest. Nothing is heavier than Santa after the mince pies.</p>
+      <div class="eq"><div class="f"><i>m</i><span class="red">c</span><sup class="red">2</sup><span class="implies">→</span><span class="gold">M<sup>2</sup></span><i>c</i></div><div class="no">(3)</div></div>
+      <div class="eq"><div class="f">X = M<sup>2</sup><i>c</i></div><div class="no">(4)</div></div>
+
+      <aside class="ref"><b>Referee 2:</b> c is a constant. <span class="rep">Authors: so is Santa.</span></aside>
+      <p>Finally, <i>c</i>, the speed of light. Santa visits every house on Earth in one night, so he must travel at <i>c</i>; indeed <i>c</i> is better understood as the speed of Santa. Santa only moves on one night a year: the night it is <b>A</b>t Christmas, and only if Christmas has been <b>S</b>aved. Hence</p>
+      <div class="eq"><div class="f"><i>c</i> = A · S</div><div class="no">(5)</div></div>
+      <p>Substituting (5) into (4):</p>
+      <div class="eq"><div class="f">X = M<sup>2</sup>AS</div><div class="no">(6)</div></div>
+      <p>At Christmas nobody is left on their own, so X moves round the table to sit with the family. An equation with everyone on the same side is not an equation but a statement, and like all statements made at Christmas it is true by tradition:</p>
+      <div class="eq big"><div class="f"><i>E</i> = <i>mc</i><sup>2</sup><span class="implies">⟹</span><span class="gold">XM<sup>2</sup>AS</span></div><div class="no">(7)</div></div>
+      <p class="qed">∎</p>
+
+      <h2><span class="n">3</span>Why it is spelt Xmas: Lorentz contraction</h2>
+      <aside class="ref"><b>Referee 2:</b> X is the Greek letter chi, for Christ. That's why it's Xmas. <span class="rep">Authors: and why do you think it's travelling so fast?</span></aside>
+      <p>An object moving towards you at speed <i>v</i> is shortened along its direction of travel<sup class="fn">[4]</sup>:</p>
+      <div class="eq"><div class="f"><i>L</i> = <i>L</i><sub>0</sub> √(1 − <i>v</i><sup>2</sup>/<i>c</i><sup>2</sup>)</div><div class="no">(8)</div></div>
+      <p>At rest, CHRISTMAS is nine letters long. Everyone agrees that Christmas comes round faster every year, so it is clearly approaching at relativistic speed. Observed head-on, it contracts. At four letters it is XMAS. Setting <i>L</i>/<i>L</i><sub>0</sub> = 4/9 gives</p>
+      <div class="eq"><div class="f"><i>v</i> = √(1 − 16/81) <i>c</i> ≈ 0.896 <i>c</i></div><div class="no">(9)</div></div>
+      <p>So Christmas is approaching at 89.6% of the speed of light. Try it yourself:</p>
+      <div class="widget" id="w1">
+        <div class="wt">Experiment 1 · How fast is Christmas coming?</div>
+        <div class="lw"><span id="lwWord">CHRISTMAS</span></div>
+        <input type="range" id="beta" min="0" max="0.99" step="0.001" value="0" aria-label="Speed of Christmas as a fraction of c">
+        <div class="row"><span class="muted">Speed of Christmas</span><output id="betaOut">0.000 c</output></div>
+        <div class="row"><span class="muted">Observed length</span><output id="lenOut">9.00 letters</output></div>
+      </div>
+
+      <h2><span class="n">4</span>Dimensional analysis: how he does it in one night</h2>
+      <p>It is well known that time is money<sup class="fn">[2]</sup>, and that money is the root of all evil<sup class="fn">[3]</sup>. In dimensional terms:</p>
+      <div class="eq"><div class="f">[<i>t</i>] = [£] = [evil]<sup>½</sup></div><div class="no">(10)</div></div>
+      <aside class="ref"><b>Referee 2:</b> It says the <u>love</u> of money is the root of all evil. <span class="rep">Authors: "the love of" was travelling at 0.896c. It contracted. See §3.</span></aside>
+      <p>so time is the square root of evil. The speed of light is distance over time:</p>
+      <div class="eq"><div class="f"><i>c</i> = <i>d</i> / <i>t</i> = <i>d</i> / √evil</div><div class="no">(11)</div></div>
+      <p>When Christmas is <b>S</b>aved, evil goes to zero (the Grinch's heart grows three sizes, Hans Gruber falls off a building, the Wet Bandits are arrested). Therefore <i>c</i> → ∞, and Santa can reach every chimney on Earth in a single night without needing a wormhole. This also explains why Christmas Day goes so fast: with no evil left, there is no time.</p>
+      <p>Note the corollary: a film in which Christmas is <em>not</em> saved has finite <i>c</i>, Santa cannot finish his round, and Christmas is ruined. This is the physical basis for the court's test S, and why <em>Gremlins</em> is on the Bench.</p>
+
+      <h2><span class="n">5</span>Time dilation: why Advent lasts a month</h2>
+      <p>For a child, Christmas is the destination, and the closer it gets the faster they are travelling towards it. Taking the child's speed as <i>v</i>/<i>c</i> = 1 − <i>d</i>/365, where <i>d</i> is the number of sleeps left, each day is stretched by the Lorentz factor:</p>
+      <div class="eq"><div class="f">γ = 1 / √(1 − <i>v</i><sup>2</sup>/<i>c</i><sup>2</sup>)</div><div class="no">(12)</div></div>
+      <aside class="ref"><b>Referee 2:</b> You've just made that up. <span class="rep">Authors: ask any parent.</span></aside>
+      <div class="widget" id="w2">
+        <div class="wt">Experiment 2 · How long does the wait feel?</div>
+        <input type="range" id="sleeps" min="1" max="30" step="1" value="5" aria-label="Sleeps until Christmas">
+        <div class="row"><span class="muted">Sleeps until Christmas</span><output id="sleepsOut">5</output></div>
+        <div class="big-out" id="feels"></div>
+        <div class="muted" id="feels2"></div>
+      </div>
+      <p>The adult frame is the reverse. An adult is at rest relative to Christmas, so Christmas comes at them at speed, and it contracts:</p>
+      <div class="widget" id="w3">
+        <div class="wt">Experiment 3 · How long is your Christmas Day?</div>
+        <input type="range" id="age" min="1" max="89" step="1" value="40" aria-label="Your age">
+        <div class="row"><span class="muted">Your age</span><output id="ageOut">40</output></div>
+        <div class="big-out" id="dayLen"></div>
+        <div class="muted">Assuming Christmas approaches at <i>v</i>/<i>c</i> = age/90. At 90, Christmas Day has zero length, which is why grandparents fall asleep after lunch.</div>
+      </div>
+
+      <h2><span class="n">6</span>Why not cubed?</h2>
+      <p>A third M would be Mrs Claus. A film in which she is the lead would be XM<sup>3</sup>AS, and by (3) it would require a third, equally heavy mass. The court regards XM<sup>3</sup>AS as theoretically predicted but not yet observed, in the same way the Higgs boson was until 2012. Film-makers are invited to find it.</p>
+
+      <h2><span class="n">7</span>Conclusion</h2>
+      <p>We have shown that <i>E</i> = <i>mc</i><sup>2</sup> was XM<sup>2</sup>AS all along, that Christmas approaches at 0.896<i>c</i>, and that evil is time squared. Einstein's error is understandable. It was 1905, he was busy, and he was not at Christmas.</p>
+
+      <p class="muted" style="font-style:italic">Acknowledgements. We thank the Man Himself for the mass, Mrs Claus for remaining uncubed, Referee 2 for their patience, and an eight-year-old film critic for the peer review that actually matters.</p>
+
+      <div class="refs">
+        <h3>References</h3>
+        <ol>
+          <li>A. Einstein, “Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?”, <i>Annalen der Physik</i> <b>18</b>, 639 (1905).</li>
+          <li>B. Franklin, <i>Advice to a Young Tradesman</i> (1748): “Remember that time is money.”</li>
+          <li>1 Timothy 6:10. Selectively quoted; see Referee 2.</li>
+          <li>H. A. Lorentz, “Electromagnetic phenomena in a system moving with any velocity smaller than that of light”, <i>Proc. Royal Netherlands Academy</i> <b>6</b>, 809 (1904).</li>
+          <li>E. Noether, “Invariante Variationsprobleme” (1918). Badly misapplied.</li>
+          <li>The faffi.ng Court of Christmas, <a href="/xmas/">“Is it a Christmas film?”</a> (2026).</li>
+        </ol>
+      </div>
+    </article>
+    <div class="back"><a class="btn gold" href="/xmas/">Back to the rulings</a> <a class="btn" href="/xmas/test/">Sit the test</a></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">No physicists were consulted.</div>
+    <div>A <a href="/">faffi.ng</a> publication · Corrections go to the usual channels, where they will be ignored.</div>
+  </div>
+</footer>
+
+<script src="/xmas/xmas.js?v=4"></script>
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+
+/* Experiment 1: Lorentz-contract the word */
+const word = $("#lwWord");
+function lorentz() {
+  const b = +$("#beta").value, k = Math.sqrt(1 - b * b), L = 9 * k;
+  $("#betaOut").textContent = `${b.toFixed(3)} c`;
+  $("#lenOut").textContent = `${L.toFixed(2)} letters`;
+  if (L <= 4.0001) {
+    word.textContent = "XMAS"; word.classList.add("xm");
+    word.style.transform = `scaleX(${Math.max(.25, L / 4).toFixed(3)})`;
+    $("#lenOut").textContent += L > 3.9 ? " · XMAS!" : " · still XMAS";
+  } else {
+    word.textContent = "CHRISTMAS"; word.classList.remove("xm");
+    word.style.transform = `scaleX(${k.toFixed(3)})`;
+  }
+}
+$("#beta").addEventListener("input", lorentz);
+lorentz();
+
+/* Experiment 2: time dilation of Advent */
+function advent() {
+  const d = +$("#sleeps").value, b = 1 - d / 365, g = 1 / Math.sqrt(1 - b * b);
+  $("#sleepsOut").textContent = d;
+  let total = 0; for (let i = 1; i <= d; i++) { const bi = 1 - i / 365; total += 1 / Math.sqrt(1 - bi * bi); }
+  const fmt = n => n >= 60 ? `${(n / 30.4).toFixed(1)} months` : `${n.toFixed(1)} days`;
+  $("#feels").textContent = `Each day feels like ${fmt(g)}.`;
+  $("#feels2").textContent = `The whole wait feels like ${fmt(total)}. (γ = ${g.toFixed(2)})`;
+}
+$("#sleeps").addEventListener("input", advent);
+advent();
+
+/* Experiment 3: length of Christmas Day by age */
+function day() {
+  const a = +$("#age").value, b = a / 90, h = 24 * Math.sqrt(Math.max(0, 1 - b * b));
+  $("#ageOut").textContent = a;
+  const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+  $("#dayLen").textContent = `Christmas Day lasts ${hh}h ${String(mm).padStart(2, "0")}m.`;
+}
+$("#age").addEventListener("input", day);
+day();
+
+XMAS.snow();
+})();
+</script>
+</body>
+</html>

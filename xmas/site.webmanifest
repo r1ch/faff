@@ -1,7 +1,7 @@
 {
-  "name": "Is it a Christmas film? STAR or ROAST",
-  "short_name": "STAR or ROAST",
-  "description": "Setting, Threat, Articulation, Rescue: a STAR. Add Old Saint Nick: a ROAST.",
+  "name": "Is it a Christmas film? XMAS, or XM²AS",
+  "short_name": "XM²AS",
+  "description": "eXistential threat, Mentioned, At Christmas, Saved: XMAS. Add the Man Himself: XM²AS.",
   "start_url": "/xmas/",
   "scope": "/xmas/",
   "display": "standalone",
