@@ -9,7 +9,7 @@ const CRIT = {
   M: { w: "Mentioned", t: "Someone says “Christmas”", d: "Mentioned out loud, by name. Not “the holidays”. Not “Yuletide”. Christmas." },
   A: { w: "At Christmas", t: "Set at Christmas", d: "It happens at or around Christmas, and the season matters to it." },
   S: { w: "Saved", t: "Christmas is saved", d: "Actually saved. The threat passes and Christmas goes ahead. Ideally with snow." },
-  2: { w: "The Man Himself", t: "Santa is in it", d: "The real Santa, on screen. Not a bloke in a suit. (Yes, “man”. We tried every other M. Apologies to Mrs Claus.)", purist: true },
+  2: { w: "The Man Himself", t: "Santa is in it (purists only)", d: "For the purists. The real Santa, on screen. Not a bloke in a suit. (Yes, “man”. We tried every other M. Apologies to Mrs Claus.)", purist: true },
 };
 const KEYS = ["X", "M", "A", "S", "2"];
 const BASE = ["X", "M", "A", "S"];
@@ -203,8 +203,9 @@ const VERDICT = { xmas: "XMAS", sq: "XM²AS", bench: "Bench" };
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+// The purists' M² light is drawn as a plain M that sparkles brighter than the rest.
 const bulb = (k, on, extra = "", style = "") =>
-  `<span class="bulb ${on ? "on" : "off"} ${extra}" data-k="${k}"${style ? ` style="${style}"` : ""} title="${label(k)}: ${esc(CRIT[k].w)}${on ? "" : " (no)"}"><i></i><b>${label(k)}</b></span>`;
+  `<span class="bulb ${on ? "on" : "off"} ${extra}" data-k="${k}"${style ? ` style="${style}"` : ""} title="${label(k)}: ${esc(CRIT[k].w)}${k === "2" ? " (purists only)" : ""}${on ? "" : " (no)"}"><i></i><b>${k === "2" ? "M" : k}</b></span>`;
 
 /* ---- A sagging string of fairy lights spelling XMAS XM²AS XMAS XM²AS ---- */
 const SPELL = ["X", "M", "A", "S", "X", "2", "A", "S", "X", "M", "A", "S", "X", "2", "A", "S"];

@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/xmas/xmas.css?v=4">
+<link rel="stylesheet" href="/xmas/xmas.css?v=5">
 <style>
 /* ---------- Hero ---------- */
 header.hero { padding: 18px 0 34px; text-align: center; }
@@ -239,12 +239,12 @@ header.hero { padding: 18px 0 34px; text-align: center; }
           <div class="gloss"><b style="color:var(--k-X)">X</b> e<b style="color:var(--k-X)">X</b>istential · <b style="color:var(--k-M)">M</b>entioned · <b style="color:var(--k-A)">A</b>t Christmas · <b style="color:var(--k-S)">S</b>aved</div>
         </div>
         <div data-sq hidden>
-          <div class="word" style="color:var(--gold)">The Man Himself squares the M</div>
-          <div class="gloss"><b style="color:var(--k-M)">M</b>entioned, and <b style="color:var(--k-2)">M</b> again: the real Santa. <b style="color:var(--k-2)">M × M = M²</b></div>
+          <div class="word" style="color:var(--gold)">For the purists: M²</div>
+          <div class="gloss"><b style="color:var(--k-M)">M</b>entioned, and <b style="color:var(--k-2)">M</b> again for the Man Himself. <b style="color:var(--k-2)">M × M = M²</b></div>
         </div>
       </div>
     </div>
-    <p class="lede">A film that passes all four is XMAS: a proper Christmas film. Put the real Santa in it as well and the M counts twice: XM²AS. Everything else is just a film that happens in December.</p>
+    <p class="lede">A film that passes all four is XMAS: a proper Christmas film. For the purists, the real Santa has to be in it as well, and the M counts twice: XM²AS. Everything else is just a film that happens in December.</p>
     <div class="cta">
       <a class="btn gold" href="/xmas/test/">Sit the test →</a>
       <a class="btn" href="#films">See the rulings</a>
@@ -258,7 +258,7 @@ header.hero { padding: 18px 0 34px; text-align: center; }
     <div class="wrap">
       <div class="sec-head">
         <h2><small>The criteria</small>X, M, A, S… and M again</h2>
-        <p class="sec-note">Light X, M, A and S and it's XMAS. Light M a second time, for the Man Himself, and it's XMAS squared.</p>
+        <p class="sec-note">Light X, M, A and S and it's XMAS. Purists light M a second time, for the Man Himself, and get XMAS squared.</p>
       </div>
       <div class="rules" id="rulesGrid"></div>
       <div class="rulings">
@@ -342,7 +342,7 @@ header.hero { padding: 18px 0 34px; text-align: center; }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=4"></script>
+<script src="/xmas/xmas.js?v=5"></script>
 <script>
 (() => {
 "use strict";
@@ -359,14 +359,14 @@ $("#heroStats").innerHTML = [
 
 $("#rulesGrid").innerHTML = KEYS.map(k => `
   <article class="rule ${CRIT[k].purist ? "purist" : ""}" style="--c:var(--k-${k})">
-    ${CRIT[k].purist ? '<span class="tag">Squared only</span>' : ""}
+    ${CRIT[k].purist ? '<span class="tag">Purists only</span>' : ""}
     <span class="letter">${k === "2" ? "M<sup>2</sup>" : k}</span>
     <span class="word">${esc(CRIT[k].w)}</span>
     <h3>${esc(CRIT[k].t)}</h3>
     <p>${esc(CRIT[k].d)}</p>
   </article>`).join("");
 $("#n-xmas").textContent = `X·M·A·S · ${lists.xmas.length}`;
-$("#n-sq").textContent = `+ Santa · ${lists.sq.length}`;
+$("#n-sq").textContent = `Purists · ${lists.sq.length}`;
 $("#n-bench").textContent = `Failed · ${lists.bench.length}`;
 
 /* ---- Board ---- */
@@ -374,8 +374,8 @@ const state = { tab: "xmas", q: "", sort: "year", open: new Set() };
 const SORTS = { year: "By year", title: "A–Z" };
 const TABNAME = { xmas: "XMAS", sq: "XM²AS", bench: "the Bench" };
 const INTRO = {
-  xmas: { need: BASE, text: "Every film that lights X, M, A and S. The ones where the M is squared have a gold stamp." },
-  sq: { need: KEYS, text: "All five lit. Christmas threatened, Christmas saved, and the Man Himself on screen. M × M." },
+  xmas: { need: BASE, text: "Every film that lights X, M, A and S. The ones that also pass the purists' M² have a gold stamp." },
+  sq: { need: KEYS, text: "The purists' list. All five lit: Christmas threatened, Christmas saved, and the Man Himself on screen, so the M sparkles twice." },
   bench: { need: [], text: "Films people swear are Christmas films. Each one fails at least one test. Tap a film for the ruling." },
 };
 const sortKey = t => t.replace(/^(The|A|An) /i, "");
@@ -469,7 +469,7 @@ const QTEXT = {
   M: "Someone actually says “Christmas”",
   A: "It's set at or around Christmas",
   S: "Christmas is actually saved",
-  2: "The real Santa is on screen",
+  2: "For purists: the real Santa is on screen",
 };
 $("#qs").innerHTML = KEYS.map(k => `
   <label class="q ${CRIT[k].purist ? "purist-q" : ""}" style="--c:var(--k-${k})">

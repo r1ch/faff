@@ -106,8 +106,36 @@ nav.top .links a[aria-current="page"] { background: var(--paper); color: var(--n
 .bulb[data-k="A"] { --c: var(--k-A); }
 .bulb[data-k="S"] { --c: var(--k-S); }
 .bulb[data-k="2"] { --c: var(--k-2); }
-.bulb[data-k="2"] b { font-size: 9.5px; letter-spacing: -.02em; }
-.bulb[data-k="2"].on i { background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.9), transparent 34%), linear-gradient(160deg, #fff0b8, var(--k-2) 55%, #c9952c); }
+/* the purists' M: brighter than everything else on the string, and sparkling */
+.bulb[data-k="2"].on i {
+  background: radial-gradient(circle at 35% 30%, #fff, transparent 38%), linear-gradient(160deg, #fff6d0, var(--k-2) 55%, #d9a43a);
+  box-shadow: 0 0 12px 4px rgba(255,226,140,.95), 0 0 34px 12px rgba(255,211,107,.6), 0 0 70px 20px rgba(255,211,107,.25);
+  filter: brightness(1.2);
+  animation: sparkleM 2.2s ease-in-out infinite;
+}
+.bulb[data-k="2"].on i::before, .bulb[data-k="2"].on i::after {
+  content: "✦"; position: absolute; color: #fff; pointer-events: none;
+  text-shadow: 0 0 6px #fff, 0 0 12px rgba(255,226,140,.9);
+  animation: glint 1.6s ease-in-out infinite;
+}
+.bulb[data-k="2"].on i::before { font-size: 11px; top: -5px; right: -7px; }
+.bulb[data-k="2"].on i::after { font-size: 8px; bottom: 1px; left: -6px; animation-delay: .8s; }
+@keyframes sparkleM {
+  0%, 100% { filter: brightness(1.2); }
+  20% { filter: brightness(1.55); }
+  24% { filter: brightness(1.05); }
+  28% { filter: brightness(1.6); }
+  60% { filter: brightness(1.3); }
+}
+@keyframes glint {
+  0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+  45% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+  60% { opacity: .85; transform: scale(.9) rotate(70deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bulb[data-k="2"].on i { animation: none; }
+  .bulb[data-k="2"].on i::before, .bulb[data-k="2"].on i::after { animation: none; opacity: .9; }
+}
 .bulb { transition: transform .5s var(--ease); }
 .bulb.hl { transform: translateY(2px) scale(1.14); }
 .bulb.hl i { filter: brightness(1.25) saturate(1.1); box-shadow: 0 0 14px 4px color-mix(in srgb, var(--c) 80%, transparent), 0 0 40px 12px color-mix(in srgb, var(--c) 40%, transparent); }

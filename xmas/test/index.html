@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/xmas/xmas.css?v=4">
+<link rel="stylesheet" href="/xmas/xmas.css?v=5">
 <style>
 header.hero { padding: 26px 0 30px; text-align: center; }
 .hero h1 { font-size: clamp(40px, 8.6vw, 96px); margin-bottom: 22px; }
@@ -227,7 +227,7 @@ header.hero { padding: 26px 0 30px; text-align: center; }
     <div class="mn" id="mn"></div>
     <div class="mn-caption" id="mnCap">
       <div data-base><div class="word" style="color:#fff1c9">Level 1 · XMAS</div><div class="gloss">eXistential · Mentioned · At Christmas · Saved</div></div>
-      <div data-sq hidden><div class="word" style="color:var(--gold)">Level 2 · XM²AS</div><div class="gloss">The same four, and <b style="color:var(--k-2)">M again</b> for the Man Himself</div></div>
+      <div data-sq hidden><div class="word" style="color:var(--gold)">Level 2 · XM²AS · for purists</div><div class="gloss">The same four, and <b style="color:var(--k-2)">M again</b> for the Man Himself</div></div>
     </div>
     <div class="levels">
       <a class="level" href="#star"><small>Level 1 · Easy</small><strong>The XMAS test</strong><span>Four questions. Follow the star.</span></a>
@@ -336,7 +336,7 @@ header.hero { padding: 26px 0 30px; text-align: center; }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=4"></script>
+<script src="/xmas/xmas.js?v=5"></script>
 <script>
 (() => {
 "use strict";
@@ -357,11 +357,11 @@ const HINT = {
   M: "Mentioned out loud, in the film. “Happy holidays” is not a defence.",
   A: "Snow on the ground, a tree in the window, and the big finish happens at Christmas.",
   S: "The threat is beaten and Christmas goes ahead. If it stays broken, it's a tragedy in a jumper.",
-  2: "Squared only. The real Santa, on screen. Not a shopping-centre Santa, not a bloke in a suit.",
+  2: "Purists only. The real Santa, on screen. Not a shopping-centre Santa, not a bloke in a suit.",
 };
 $("#hooks").innerHTML = KEYS.map(k => `
   <article class="rule ${CRIT[k].purist ? "purist" : ""}" style="--c:var(--k-${k})">
-    ${CRIT[k].purist ? '<span class="tag">Squared only</span>' : ""}
+    ${CRIT[k].purist ? '<span class="tag">Purists only</span>' : ""}
     <span class="letter">${k === "2" ? "M<sup>2</sup>" : k}</span>
     <span class="word">${esc(CRIT[k].w)}</span>
     <p style="margin-top:10px">${esc(HINT[k])}</p>
@@ -437,7 +437,7 @@ function renderStar() {
   } else if (st.phase === "xmas") {
     html = `<div class="verdict cream">It's XMAS.</div>
       <p>The star stops over the house. ${cap(filmName())} is a Christmas film.</p>
-      <div style="--c:var(--k-2);margin-top:18px"><div class="qk" style="color:var(--gold)">Bonus · M² · The Man Himself</div>
+      <div style="--c:var(--k-2);margin-top:18px"><div class="qk" style="color:var(--gold)">Purists' bonus · M² · The Man Himself</div>
       <h3>Is the real Santa in it?</h3><p>${esc(HINT[2])}</p></div>
       <div class="answers" style="margin-top:16px"><button class="btn gold" data-a="santa">Yes, the real one</button><button class="btn no" data-a="nosanta">No</button></div>`;
   } else if (st.phase === "sq") {
@@ -486,7 +486,7 @@ const N = 10, PASS = 7;
 const CH = {
   bench: { b: "Bench", sub: "Not a Christmas film", bulbs: [] },
   xmas: { b: "XMAS", sub: "Christmas film, no Santa", bulbs: BASE },
-  sq: { b: "XM²AS", sub: "Christmas film with Santa", bulbs: KEYS },
+  sq: { b: "XM²AS", sub: "Purist: Christmas film with Santa", bulbs: KEYS },
 };
 const ex = { qs: [], i: 0, score: 0, answers: [], phase: "intro" };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
