@@ -242,40 +242,24 @@ function wire(host) {
   addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(tm); tm = setTimeout(draw, 120); });
 }
 
-/* ---- XMAS ⇄ XM²AS: the M copies itself, shrinks, and flies up to become the exponent ---- */
+/* ---- XMAS ⇄ XM²AS: the word never changes. For purists the M burns brighter and throws off a ² sparkle ---- */
 function mnemonic(host, caption, { auto = true, period = 3600 } = {}) {
   if (!host) return null;
-  const POS = {
-    base: { X: [.2, 0], M: [1.2, 0], A: [2.2, 0], S: [3.2, 0], 2: [1.2, 0] },
-    sq:   { X: [0, 0], M: [1, 0], A: [2.4, 0], S: [3.4, 0], 2: [1.62, -.34] },
-  };
-  host.innerHTML = BASE.map(k => `<div class="tile" data-k="${k}" aria-hidden="true"><span>${k}</span></div>`).join("") +
-    `<div class="tile sup" data-k="2" aria-hidden="true"><span>2</span></div>`;
+  host.innerHTML = BASE.map(k => `<div class="tile" data-k="${k}" aria-hidden="true"><span>${k}</span>${k === "M"
+    ? '<em class="sq2">2</em><i class="gl g1">✦</i><i class="gl g2">✦</i><i class="gl g3">✦</i>' : ""}</div>`).join("");
   host.setAttribute("role", "button");
   host.setAttribute("tabindex", "0");
-  const tiles = Object.fromEntries([...host.querySelectorAll(".tile")].map(t => [t.dataset.k, t]));
   let sq = false, timer = 0, visible = true;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   function render() {
     host.classList.toggle("sq", sq);
-    const P = POS[sq ? "sq" : "base"];
-    for (const k of KEYS) {
-      const s = tiles[k].style, [x, y] = P[k];
-      s.setProperty("--x", x);
-      s.setProperty("--y", `calc(var(--t) * ${y})`);
-      if (k === "2") {
-        s.setProperty("--s", sq ? .5 : 1);
-        s.opacity = sq ? 1 : 0;
-        s.setProperty("--dl", sq ? ".25s" : "0s");
-      } else s.setProperty("--dl", sq ? (k === "A" || k === "S" ? "0s" : ".05s") : (k === "A" || k === "S" ? ".35s" : ".3s"));
-    }
     if (caption) {
       caption.querySelector("[data-base]").hidden = sq;
       caption.querySelector("[data-sq]").hidden = !sq;
     }
     host.setAttribute("aria-label", sq
-      ? "XM squared AS: eXistential, Mentioned, At Christmas, Saved, and M again for the Man Himself. Press to show XMAS."
-      : "XMAS: eXistential, Mentioned, At Christmas, Saved. Press to square the M.");
+      ? "XMAS with the M burning brighter and a squared sparkle: XM squared AS, for purists. Press to show plain XMAS."
+      : "XMAS: eXistential, Mentioned, At Christmas, Saved. Press to show the purists' version.");
   }
   const set = v => { sq = v; render(); };
   const loop = () => {
