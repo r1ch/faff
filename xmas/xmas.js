@@ -203,19 +203,39 @@ const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;
 const bulb = (k, on, extra = "", style = "") =>
   `<span class="bulb ${on ? "on" : "off"} ${extra}" data-k="${k}"${style ? ` style="${style}"` : ""} title="${k}: ${esc(CRIT[k].w)}${on ? "" : " (no)"}"><i></i><b>${k}</b></span>`;
 
-/* ---- A sagging string of fairy lights ---- */
+/* ---- A sagging string of fairy lights spelling STAROASTAROAST: STAR, ROAST, STAR, ROAST ---- */
+// Each word shares letters with the next, so it always ends on a whole word.
+const SPELL = "STAROASTAROAST";
+const ENDS = [4, 8, 10, 14];                                     // STAR · STAROAST · STAROASTAR · STAROASTAROAST
+const WORDS = [[0, 4], [3, 8], [6, 10], [9, 14]];               // [start, end) of each word
 function wire(host) {
   if (!host) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let chase = 0, lamps = [];
   const draw = () => {
     const w = host.clientWidth, h = 70;
-    const n = Math.max(7, Math.min(13, Math.round(w / 44)));
+    const n = ENDS.filter(e => e * 38 <= w).pop() || 4;
     const sag = 22;
     let html = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="M0 6 Q ${w / 2} ${6 + sag * 2} ${w} 6" fill="none" stroke="#2f3d39" stroke-width="2"/></svg>`;
     for (let i = 0; i < n; i++) {
       const t = (i + .5) / n, x = 16 + t * (w - 32), y = 6 + sag * 4 * t * (1 - t);
-      html += `<span class="lamp" style="left:${x}px;top:${y - 2}px">${bulb(KEYS[i % 5], true, Math.random() < .5 ? "twinkle" : "", `--d:${(Math.random() * 3.6).toFixed(2)}s`)}</span>`;
+      html += `<span class="lamp" style="left:${x}px;top:${y - 2}px">${bulb(SPELL[i], true, Math.random() < .35 ? "twinkle" : "", `--d:${(Math.random() * 3.6).toFixed(2)}s`)}</span>`;
     }
     host.innerHTML = html;
+    host.setAttribute("aria-label", SPELL.slice(0, n));
+    lamps = [...host.querySelectorAll(".bulb")];
+    const words = WORDS.filter(([, e]) => e <= n);
+    // a slow glow runs along the string, one word at a time
+    clearInterval(chase);
+    if (reduce.matches) return;
+    let wi = 0;
+    const step = () => {
+      const [a, b] = words[wi % words.length];
+      lamps.forEach((l, i) => l.classList.toggle("hl", i >= a && i < b));
+      wi++;
+    };
+    step();
+    chase = setInterval(step, 1500);
   };
   draw();
   let tm, lastW = innerWidth;

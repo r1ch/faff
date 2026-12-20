@@ -105,6 +105,9 @@ nav.top .links a[aria-current="page"] { background: var(--paper); color: var(--n
 .bulb[data-k="A"] { --c: var(--k-A); }
 .bulb[data-k="R"] { --c: var(--k-R); }
 .bulb[data-k="O"] { --c: var(--k-O); }
+.bulb { transition: transform .5s var(--ease); }
+.bulb.hl { transform: translateY(2px) scale(1.14); }
+.bulb.hl i { filter: brightness(1.25) saturate(1.1); box-shadow: 0 0 14px 4px color-mix(in srgb, var(--c) 80%, transparent), 0 0 40px 12px color-mix(in srgb, var(--c) 40%, transparent); }
 .bulb.twinkle i { animation: twinkle 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
 @keyframes twinkle { 0%, 48%, 100% { filter: brightness(1); } 50% { filter: brightness(.55); } 54% { filter: brightness(1.15); } }
 @media (prefers-reduced-motion: reduce) { .bulb.twinkle i { animation: none; } }
