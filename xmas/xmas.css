@@ -113,13 +113,30 @@ nav.top .links a[aria-current="page"] { background: var(--paper); color: var(--n
   filter: brightness(1.2);
   animation: sparkleM 2.2s ease-in-out infinite;
 }
-.bulb[data-k="2"].on i::before, .bulb[data-k="2"].on i::after {
-  content: "✦"; position: absolute; color: #fff; pointer-events: none;
-  text-shadow: 0 0 6px #fff, 0 0 12px rgba(255,226,140,.9);
-  animation: glint 1.6s ease-in-out infinite;
+/* the light it gives off forms the exponent: a glowing ² at the top right, plus one glint */
+.bulb[data-k="2"].on i::before {
+  content: "2"; position: absolute; top: -12px; right: -13px; pointer-events: none;
+  font: italic 800 16px/1 var(--serif); color: #fff3c4;
+  -webkit-text-stroke: .3px #ffd36b;
+  text-shadow: 0 0 3px #fff, 0 0 8px #ffe08a, 0 0 16px rgba(255,211,107,.95), 0 0 28px rgba(255,190,80,.7);
+  animation: supGlow 2.2s ease-in-out infinite;
 }
-.bulb[data-k="2"].on i::before { font-size: 11px; top: -5px; right: -7px; }
-.bulb[data-k="2"].on i::after { font-size: 8px; bottom: 1px; left: -6px; animation-delay: .8s; }
+.bulb[data-k="2"].on i::after {
+  content: "✦"; position: absolute; bottom: 1px; left: -6px; pointer-events: none;
+  font-size: 8px; color: #fff; text-shadow: 0 0 6px #fff, 0 0 12px rgba(255,226,140,.9);
+  animation: glint 1.6s ease-in-out infinite .8s;
+}
+.bulb[data-k="2"].off i::before { /* unlit: a faint, unpowered ² so the slot still reads M² */
+  content: "2"; position: absolute; top: -8px; right: -9px;
+  font: italic 800 12px/1 var(--serif); color: rgba(246,239,225,.25);
+}
+@keyframes supGlow {
+  0%, 100% { opacity: .85; transform: scale(1); }
+  20% { opacity: 1; transform: scale(1.18); }
+  24% { opacity: .7; transform: scale(1); }
+  28% { opacity: 1; transform: scale(1.22); }
+  60% { opacity: .9; transform: scale(1.05); }
+}
 @keyframes sparkleM {
   0%, 100% { filter: brightness(1.2); }
   20% { filter: brightness(1.55); }
@@ -134,7 +151,8 @@ nav.top .links a[aria-current="page"] { background: var(--paper); color: var(--n
 }
 @media (prefers-reduced-motion: reduce) {
   .bulb[data-k="2"].on i { animation: none; }
-  .bulb[data-k="2"].on i::before, .bulb[data-k="2"].on i::after { animation: none; opacity: .9; }
+  .bulb[data-k="2"].on i::before { animation: none; opacity: 1; }
+  .bulb[data-k="2"].on i::after { animation: none; opacity: .9; }
 }
 .bulb { transition: transform .5s var(--ease); }
 .bulb.hl { transform: translateY(2px) scale(1.14); }
