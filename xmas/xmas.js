@@ -363,13 +363,13 @@ const HAT = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5C5 10
 const ears = (f, withText = false) => !f.ears ? "" :
   `<span class="ears ${f.ears.back ? "back" : "hard"}" title="Little ears: someone says Santa isn't real${f.ears.back ? ", but the film wins it back" : ", and it isn't pulled back"}">${HAT}<b>?</b>${withText ? `<em>Little ears</em>` : ""}</span>`;
 
-/* ---- A sagging string of fairy lights: two XMASes, the second with the purists' sparkling M ---- */
-const SPELL = ["X", "M", "A", "S", "X", "2", "A", "S"];
+/* ---- A sagging string of fairy lights: XMASXMAS, both Ms flipping between plain M and the purists' sparkling M² ---- */
+const SPELL = ["X", "M", "A", "S", "X", "M", "A", "S"];
 const WORDS = [[0, 4], [4, 8]];
 function wire(host) {
   if (!host) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  let chase = 0;
+  let chase = 0, flip = 0;
   const draw = () => {
     const w = host.clientWidth, h = 70;
     const n = w >= 8 * 34 ? 8 : 4;   // two whole words if they fit, else one
@@ -383,7 +383,15 @@ function wire(host) {
     const lamps = [...host.querySelectorAll(".bulb")];
     const words = WORDS.filter(([, e]) => e <= n);
     clearInterval(chase);
-    if (reduce.matches) return;
+    clearInterval(flip);
+    const ms = lamps.filter(l => l.dataset.k === "M");
+    const square = on => ms.forEach(l => {
+      l.dataset.k = on ? "2" : "M";
+      l.title = `${label(l.dataset.k)}: ${CRIT[l.dataset.k].w}${on ? " (purists only)" : ""}`;
+    });
+    if (reduce.matches) { square(false); return; }
+    let sq = false;
+    flip = setInterval(() => square(sq = !sq), 3000);   // XMAS ⇄ XM²AS, both Ms together
     let wi = 0;
     const step = () => {          // a glow runs along the string, one word at a time
       const [a, b] = words[wi++ % words.length];
