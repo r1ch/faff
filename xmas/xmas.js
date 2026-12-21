@@ -122,6 +122,12 @@ const FILMS = [
     a: "Christmas Eve.",
     m: "Callum, head of Santa's security, means this to be his last Christmas run.",
     s: "J.K. Simmons, in very good shape." },
+  { t: "That Christmas", y: 2024, c: "XMAS2",
+    j: "A blizzard on Christmas Eve: Danny's dad can't get there, the McNutts' parents are stuck in a car off a bridge, and little Evie goes missing.",
+    v: "The town gets Farmer Yirrell to haul the car home, the lighthouse finds Evie, and Ms Trapper comes to Christmas dinner.",
+    a: "Christmas Eve to Boxing Day, in snowed-in Wellington-on-Sea.",
+    m: "Danny nearly misses his cue in the school Christmas play. He was looking at Sam.",
+    s: "Brian Cox, with a talking reindeer. He leaves Charlie's stocking empty, then changes his mind." },
 
   // ---- XMAS: the four basics ----
   { t: "It's a Wonderful Life", y: 1946, c: "XMAS",
