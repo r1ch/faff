@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- Share-card template (1200x630). Rendered per film by tools/build-share.sh: card.html?slug=die-hard-1988 -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root { --k-X: #ff4d5a; --k-M: #ffc23d; --k-A: #3fd68a; --k-S: #4cb3ff; --gold: #e3b95a; --red: #e0414b; --paper: #f6efe1; --dim: #b9c4bd; --muted: #8fa59d; }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+body {
+  position: relative; color: var(--paper); font-family: Inter, sans-serif;
+  background: radial-gradient(900px 500px at 90% -10%, rgba(227,185,90,.16), transparent 60%), radial-gradient(800px 600px at -10% 20%, rgba(30,74,63,.8), transparent 60%), radial-gradient(900px 500px at 50% 130%, rgba(158,31,42,.35), transparent 60%), #0b1a17;
+}
+.snow b { position: absolute; border-radius: 50%; background: #fff; }
+.k { position: absolute; left: 64px; top: 52px; font: 700 18px/1 Inter; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+h1 { position: absolute; left: 60px; right: 60px; top: 92px; margin: 0; font: 800 var(--fs, 92px)/1 Fraunces; letter-spacing: -.03em; text-wrap: balance; }
+.yr { font: 600 30px Inter; color: var(--muted); letter-spacing: .06em; margin-left: 14px; vertical-align: .35em; }
+.row { position: absolute; left: 64px; top: var(--rowtop, 300px); display: flex; align-items: center; gap: 22px; }
+.t { position: relative; width: 96px; height: 96px; flex: none; }
+.t::before { content: ""; position: absolute; left: 50%; top: -10px; transform: translateX(-50%); width: 22px; height: 14px; border-radius: 3px; background: linear-gradient(#6b7a75, #2b3633); }
+.t span {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 24%;
+  font: 800 60px/1 Fraunces; color: var(--c);
+  background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.32), transparent 30%), radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--c) 34%, transparent), transparent 70%), rgba(16,37,33,.95);
+  border: 2px solid color-mix(in srgb, var(--c) 60%, transparent);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--c) 40%, transparent);
+  text-shadow: 0 0 16px var(--c);
+}
+.t.off span { color: var(--red); background: rgba(16,24,22,.95); border-color: rgba(224,65,75,.55); box-shadow: none; text-shadow: none; opacity: .9; }
+.t.off span::after { content: ""; position: absolute; left: 18%; right: 18%; top: 50%; height: 4px; background: var(--red); transform: rotate(-35deg); border-radius: 2px; }
+.t.burn span {
+  color: #fff7dc; border-color: #ffe39a;
+  background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.75), transparent 34%), radial-gradient(circle at 50% 60%, rgba(255,214,110,.85), transparent 75%), #6b4c10;
+  box-shadow: 0 0 34px rgba(255,220,130,.95), 0 0 80px rgba(255,200,90,.55);
+  text-shadow: 0 0 12px #fff, 0 0 28px #ffd36b;
+}
+.t .sq { position: absolute; right: -30px; top: -30px; z-index: 2; font: italic 800 40px/1 Fraunces; color: #fff3c4; -webkit-text-stroke: 1px #ffd36b; text-shadow: 0 0 4px #fff, 0 0 10px #ffe08a, 0 0 22px rgba(255,211,107,.95), 0 0 40px rgba(255,190,80,.7); }
+.t .gl { position: absolute; right: -44px; top: -36px; z-index: 2; font-size: 16px; color: #fff; text-shadow: 0 0 6px #fff, 0 0 14px #ffe08a; }
+.verdict { margin-left: 26px; padding: 14px 22px 12px; border: 4px solid currentColor; border-radius: 14px; transform: rotate(-4deg); font: 800 52px/1 Fraunces; letter-spacing: -.01em; white-space: nowrap; }
+.verdict.xmas { color: #3fd68a; }
+.verdict.sq { color: var(--gold); text-shadow: 0 0 24px rgba(227,185,90,.5); }
+.verdict.bench { color: var(--red); }
+.hook { position: absolute; left: 64px; right: 64px; top: var(--hooktop, 450px); font: 500 28px/1.35 Inter; color: var(--dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.foot { position: absolute; left: 64px; right: 48px; bottom: 36px; display: flex; justify-content: space-between; align-items: center; font: 600 22px Inter; color: var(--muted); }
+.ears { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 99px; font: 700 18px Inter; letter-spacing: .04em; background: rgba(255,194,61,.14); color: #ffc23d; border: 1.5px solid rgba(255,194,61,.5); }
+.ears.hard { background: rgba(224,65,75,.16); color: #ff7a83; border-color: rgba(224,65,75,.6); }
+.ears svg { width: 26px; height: 26px; }
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="k">Is it a Christmas film? · The ruling</div>
+<h1 id="title"></h1>
+<div class="row" id="row"></div>
+<div class="hook" id="hook"></div>
+<div class="foot"><span id="ears"></span><span>faffi.ng/xmas</span></div>
+<script src="/xmas/xmas.js"></script>
+<script>
+const { FILMS, BASE, HAT, esc } = XMAS;
+const slug = new URLSearchParams(location.search).get("slug");
+const f = FILMS.find(x => x.slug === slug);
+let seed = [...slug].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7);
+const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+document.getElementById("snow").innerHTML = Array.from({ length: 70 }, () => { const s = 2 + Math.floor(rnd() * 3); return `<b style="left:${rnd() * 1200}px;top:${rnd() * 630}px;width:${s}px;height:${s}px;opacity:${(.15 + rnd() * .45).toFixed(2)}"></b>`; }).join("");
+// title: shrink long ones so they fit in two lines
+const L = f.t.length;
+const fs = L <= 14 ? 104 : L <= 22 ? 88 : L <= 30 ? 74 : 64;
+document.documentElement.style.setProperty("--fs", fs + "px");
+document.getElementById("title").innerHTML = `${esc(f.t)}<span class="yr">${f.y}</span>`;
+// the four tiles: lit, failed (red, struck), or the purist M burning with its ²
+const tiles = BASE.map(k => {
+  if (k === "M" && f.has("2")) return `<div class="t burn" style="--c:var(--k-M)"><span>M</span><em class="sq">2</em><i class="gl">✦</i></div>`;
+  return `<div class="t ${f.has(k) ? "" : "off"}" style="--c:var(--k-${k})"><span>${k}</span></div>`;
+}).join("");
+const v = { xmas: ["XMAS", "xmas"], sq: ["XM²AS", "sq"], bench: ["Bench", "bench"] }[f.verdict];
+document.getElementById("row").innerHTML = tiles + `<div class="verdict ${v[1]}">${v[0]}</div>`;
+// layout: titles that wrap push the tiles down
+requestAnimationFrame(() => {
+  const h = document.getElementById("title").getBoundingClientRect().bottom;
+  document.documentElement.style.setProperty("--rowtop", Math.max(250, h + 46) + "px");
+  document.documentElement.style.setProperty("--hooktop", Math.max(400, h + 46 + 132) + "px");
+  document.title = "ready";
+});
+const hook = f.bench ? f.f : f.j;
+document.getElementById("hook").textContent = hook;
+if (f.ears) document.getElementById("ears").innerHTML = `<span class="ears ${f.ears.back ? "" : "hard"}">${HAT} Little ears${f.ears.back ? "" : ": not pulled back"}</span>`;
+</script>
+</body>
+</html>

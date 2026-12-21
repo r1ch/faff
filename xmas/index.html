@@ -341,7 +341,7 @@ header.hero { padding: 18px 0 34px; text-align: center; }
       <div class="teaser">
         <div>
           <h2>Can you tell XMAS from XM²AS?</h2>
-          <p>Learn the test by following the star, then sit the ROAST: ten films, three verdicts, no conferring.</p>
+          <p>Learn the test by following the star, then sit the eXAMS: ten films, three verdicts, no conferring.</p>
         </div>
         <a class="btn gold" href="/xmas/test/">Sit the test →</a>
       </div>
@@ -426,7 +426,7 @@ function card(f, i) {
       <p class="hook">${esc(hook)}</p>
     </button>
     <div class="more" id="more-${f.id}"><div><dl>${rows.join("")}</dl>
-      <div class="permalink"><a href="#${f.slug}">#${f.slug}</a><button type="button" data-copy="${f.slug}">Copy link</button></div></div></div>
+      <div class="permalink"><a href="/xmas/f/${f.slug}/" title="Share link, with its own preview card">faffi.ng/xmas/f/${f.slug}</a><button type="button" data-copy="${f.slug}">Copy link</button></div></div></div>
   </article>`;
 }
 
@@ -477,7 +477,7 @@ $("#grid").addEventListener("click", e => {
 });
 $("#grid").addEventListener("click", async e => {
   const b = e.target.closest("[data-copy]"); if (!b) return;
-  const url = `${location.origin}/xmas/#${b.dataset.copy}`;
+  const url = `${location.origin}/xmas/f/${b.dataset.copy}/`;   // share page: own preview card, forwards to the anchor
   try { await navigator.clipboard.writeText(url); b.textContent = "Copied"; }
   catch (_) { b.textContent = url; }
   setTimeout(() => { b.textContent = "Copy link"; }, 1800);
@@ -524,6 +524,40 @@ $("#qs").innerHTML = KEYS.map(k => `
     <span class="sw" aria-hidden="true"></span>
   </label>`).join("");
 
+// [class, stamp, ruling] for every combination of lit bulbs (X M A S, and 2 = the Man Himself)
+const TRIAL = {
+  "XMAS2": ["sq", "XM²AS", "All five. Christmas threatened, Christmas saved, and the Man Himself on screen. The court is moved."],
+  "XMAS": ["xmas", "It's XMAS", "X, M, A and S. A proper Christmas film. No Santa, so the M stays single, but nobody's complaining."],
+  "XAS2": ["no", "So close", "So Santa's in it, but nobody says “Christmas”? A+ for self-restraint. D− for passing this test."],
+  "XAS": ["no", "Unmentionable", "Christmas is threatened and saved, and nobody says the word. Is it a sponsorship thing?"],
+  "XMS2": ["no", "Wrong holiday", "Everything but the date. A brilliant Santa, a threat, a rescue, and the climax is at Easter. (See: Rise of the Guardians.)"],
+  "XMS": ["no", "Wrong season", "Christmas is threatened, mentioned and saved, but none of it happens at Christmas. Somebody's planning very far ahead."],
+  "XMA2": ["no", "Santa failed", "It's Christmas, Santa's in it, it all goes wrong, and he doesn't fix it. Somebody check on Santa. (See: Santa Claus: The Movie.)"],
+  "XMA": ["no", "Christmas ruined", "Threatened at Christmas, named out loud, and nobody saves it. A tragedy in a jumper. (See: Gremlins.)"],
+  "MAS2": ["no", "Saved from nothing", "Santa saves a Christmas that was never in danger. Good of him. Not a Christmas film."],
+  "MAS": ["no", "Saved from nothing", "It's Christmas, everyone says so, and it gets saved. From what? Nothing threatened it. A very relaxed rescue."],
+  "MA2": ["no", "Cameo", "Santa pops in, it's Christmas, everyone says so, and nothing is ever at stake. That's an advert."],
+  "MA": ["no", "Just December", "Set at Christmas and they say so, but nothing's at stake. Cosy, not Christmas. (See: Love Actually.)"],
+  "XA2": ["no", "Silent night", "Santa watches Christmas go wrong, says nothing and does nothing. Who is this man?"],
+  "XA": ["no", "Ruined, quietly", "Threatened at Christmas, nobody says the word, and nobody saves it. A very quiet tragedy."],
+  "AS2": ["no", "In and out", "Santa's there at Christmas and it's saved, though nothing threatened it and nobody says the word. Santa came, Santa saw, Santa left."],
+  "AS": ["no", "Never in danger", "It's Christmas and it's saved, but nothing threatened it and nobody says the word. Were they ever in danger? Were they ever there?"],
+  "A2": ["no", "Santa's day off", "Santa at Christmas, saying nothing, doing nothing. A wildlife documentary: Santa in his natural habitat."],
+  "A": ["no", "Just December", "Set at Christmas. Nothing happens and nobody mentions it. Very relaxing. Not a Christmas film."],
+  "XM2": ["no", "Grumpy Santa", "Santa's in it, Christmas gets a mention, something goes badly wrong, and it isn't even December. The court is worried about him."],
+  "XM": ["no", "Threatened in theory", "Someone mentions Christmas and something goes wrong, but it isn't Christmas and nobody fixes it. Bleak."],
+  "XS2": ["no", "Action Santa", "Santa saves the day, but not at Christmas, and nobody mentions Christmas. Santa's got a franchise, and it isn't this one."],
+  "XS": ["no", "Every action film", "Something's threatened, something's saved, it isn't Christmas and nobody mentions it. That's every action film ever made."],
+  "MS2": ["no", "Saved, apparently", "Santa saves Christmas from nothing, some other time of year, and says so. The court admires the confidence."],
+  "MS": ["no", "Saved, apparently", "Christmas is mentioned and saved, but nothing threatened it and it isn't Christmas. Saved from what, exactly?"],
+  "X2": ["no", "Off-season peril", "Santa's in trouble and it isn't Christmas. A summer job gone wrong."],
+  "X": ["no", "Just peril", "Something's in danger. Not Christmas, though. You've described a thriller."],
+  "M2": ["no", "Santa, chatting", "Santa turns up and mentions Christmas. Lovely. Then nothing happens. At all."],
+  "M": ["no", "Just talk", "Someone says “Christmas”, and that's it. That's a conversation, not a film."],
+  "S2": ["no", "Side hustle", "Santa saves something, but it isn't Christmas, nobody mentions Christmas and nothing threatened it. Santa's got a side hustle."],
+  "S": ["no", "Saved from what?", "Something is saved. From what? When? Nobody says. The court has questions."],
+  "2": ["no", "Just Santa", "Santa, with nothing to do: no Christmas, no danger, nobody says the word. A documentary about a man with a beard."],
+};
 let lastVerdict = "";
 function judge() {
   const lit = new Set([...document.querySelectorAll("#qs input:checked")].map(i => i.dataset.k));
@@ -533,16 +567,10 @@ function judge() {
   });
   const name = $("#trialName").value.trim();
   $("#vFilm").textContent = name ? `In the matter of “${name}”` : "";
-  const base = BASE.every(k => lit.has(k));
-  const missing = BASE.filter(k => !lit.has(k));
-  let cls, stamp, text;
-  if (!lit.size) { cls = ""; stamp = "Awaiting evidence"; text = "Light the bulbs on the left."; }
-  else if (base && lit.has("2")) { cls = "sq"; stamp = "XM²AS"; text = "XMAS squared. The Man Himself is in it, Christmas nearly didn't happen, and then it did. The court is moved."; }
-  else if (base) { cls = "xmas"; stamp = "It's XMAS"; text = "X, M, A and S. A proper Christmas film. No Santa, so the M stays unsquared, but nobody's complaining."; }
-  else if (!lit.has("A")) { cls = "no"; stamp = "Not Christmas"; text = lit.has("2") ? "Santa's in it, but it isn't set at Christmas. A Santa film, not a Christmas film." : "It isn't even set at Christmas. This is just a film."; }
-  else if (missing.length === 1 && missing[0] === "S") { cls = "no"; stamp = "Christmas ruined"; text = "Christmas was threatened and nobody saved it. A tragedy that happens to be set in December."; }
-  else if (missing.includes("X")) { cls = "no"; stamp = "Just December"; text = "Set at Christmas, but nothing threatens it. Lovely, probably. Not a Christmas film."; }
-  else { cls = "no"; stamp = "Not proven"; text = `Fails ${missing.join(" and ")}: ${missing.map(k => CRIT[k].w).join(", ")}.`; }
+  // Every one of the 32 combinations has its own ruling. Key: the lit letters in the order X M A S 2.
+  const key = KEYS.filter(k => lit.has(k)).join("");
+  const R = TRIAL[key] || ["no", "Not proven", "The court is baffled."];
+  const [cls, stamp, text] = lit.size ? R : ["", "Awaiting evidence", "Light the bulbs on the left."];
   const el = $("#vStamp");
   el.className = "big-stamp " + cls;
   el.textContent = stamp;
