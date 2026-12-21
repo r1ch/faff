@@ -458,7 +458,7 @@ function snow() {
     W = w; H = h; dpr = d;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(160, W * H / 9000));
+    const n = Math.round(Math.min(90, W * H / 16000));   // a dusting, not a blizzard
     if (first) flakes = Array.from({ length: n }, () => mk(true));
     else {
       flakes.forEach(f => { if (f.x > W) f.x = Math.random() * W; });

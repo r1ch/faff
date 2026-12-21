@@ -54,23 +54,39 @@
 <style>
 /* ---------- Hero ---------- */
 header.hero { padding: 18px 0 34px; text-align: center; }
-.hero .wire { max-width: 560px; margin-bottom: 12px; }
-.hero h1 { margin-bottom: 26px; }
-.hero .stage { margin: 8px auto 0; }
-.hero .lede { margin-top: 26px; }
-.hero .cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
-.hero-stats { display: flex; justify-content: center; gap: clamp(16px, 5vw, 48px); margin-top: 34px; flex-wrap: wrap; }
-.hero-stats div { text-align: center; }
-.hero-stats strong { display: block; font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1; color: var(--paper); font-variant-numeric: tabular-nums; }
-.hero-stats span { font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+.hero h1 { font-size: clamp(40px, 8vw, 76px); margin: 22px 0 14px; }
+.hero .mn { --t: clamp(52px, 14vw, 84px); }
+.hero .mn-caption { margin-top: 12px; min-height: 50px; }
+.hero .lede { margin-top: 14px; font-size: clamp(17px, 2.2vw, 19px); max-width: 520px; }
+.hero .cta { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+section { padding: 22px 0; }
+.sec-head { margin-bottom: 14px; }
+h2 { font-size: clamp(24px, 3.6vw, 34px); }
+
+/* ---------- Criteria: one line each ---------- */
+.rules { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.rules .rule { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; padding: 14px 14px 14px 0; background: none; border: 0; border-radius: 0; overflow: visible; }
+.rules .rule + .rule { border-left: 1px solid var(--line); padding-left: 14px; }
+.rules .rule .letter { grid-row: span 2; margin: 0; font: 800 30px/1 var(--serif); color: var(--c); min-width: 1.2em; text-shadow: 0 0 12px color-mix(in srgb, var(--c) 40%, transparent); }
+.rules .rule .letter sup { font-size: .5em; vertical-align: .9em; line-height: 0; }
+.rules .rule h3 { margin: 0; font: 650 16px/1.2 var(--serif); }
+.rules .rule p { margin: 0; color: var(--paper-dim); font-size: 13.5px; line-height: 1.4; }
+.rules .rule.purist h3::after { content: "purists"; margin-left: 6px; font: 700 9.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(227,185,90,.5); border-radius: 99px; padding: 2px 6px; vertical-align: 2px; }
+@media (max-width: 900px) {
+  .rules { grid-template-columns: 1fr; }
+  .rules .rule, .rules .rule + .rule { border-left: 0; padding: 10px 0; }
+  .rules .rule + .rule { border-top: 1px solid var(--line); }
+}
 
 /* ---------- Rulings ---------- */
-.rulings {
-  margin-top: 18px; padding: 18px 20px; border-radius: var(--radius); border: 1px dashed var(--line-2);
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 26px;
-}
-.rulings h4 { grid-column: 1 / -1; margin: 0 0 2px; font: 700 12px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
-.rulings p { margin: 0; font-size: 14px; color: var(--paper-dim); padding-left: 20px; position: relative; }
+.rulings { margin-top: 10px; }
+.rulings summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; font: 600 13px/1 var(--sans); color: var(--muted); }
+.rulings summary::-webkit-details-marker { display: none; }
+.rulings summary::before { content: "+"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 99px; border: 1px solid var(--line-2); color: var(--gold); font-size: 13px; }
+.rulings[open] summary::before { content: "−"; }
+.rulings summary:hover { color: var(--paper); }
+.rulings .fine { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 26px; padding: 10px 0 4px; }
+.rulings p { margin: 0; font-size: 13.5px; color: var(--paper-dim); padding-left: 20px; position: relative; }
 .rulings p::before { content: "§"; position: absolute; left: 0; color: var(--gold); font-family: var(--serif); }
 .rulings strong { color: var(--paper); font-weight: 600; }
 
@@ -111,12 +127,12 @@ header.hero { padding: 18px 0 34px; text-align: center; }
   background: rgba(11,26,23,.85); color: var(--paper); font: 600 13px/1 var(--sans); white-space: nowrap;
 }
 .sort:hover { border-color: var(--gold); }
-.panel-intro { display: flex; gap: 14px; align-items: center; margin: 18px 0; color: var(--paper-dim); font-size: 15px; }
+.panel-intro { display: flex; gap: 12px; align-items: center; margin: 10px 0 14px; color: var(--paper-dim); font-size: 14.5px; }
 .panel-intro .need { display: flex; flex: none; }
 .panel-intro .need .bulb { transform: scale(.85); margin: 0 -2px; }
 
 /* ---------- Film cards ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
 @media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }
 .card {
   position: relative; border-radius: var(--radius);
@@ -128,16 +144,16 @@ header.hero { padding: 18px 0 34px; text-align: center; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
 .card:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: 0 18px 40px -20px rgba(0,0,0,.7); }
-.card button.face { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; padding: 18px 18px 16px; }
+.card button.face { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; padding: 15px 16px 14px; }
 .card .row1 { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.card h3 { font-family: var(--serif); font-weight: 650; font-size: 22px; line-height: 1.12; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.card h3 { font-family: var(--serif); font-weight: 650; font-size: 20px; line-height: 1.12; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
 .card .year { font: 600 12.5px/1 var(--sans); color: var(--muted); letter-spacing: .06em; margin-top: 6px; display: block; font-variant-numeric: tabular-nums; }
-.card .bulbs { display: flex; gap: 1px; margin-top: 14px; position: relative; }
+.card .bulbs { display: flex; gap: 1px; margin-top: 10px; position: relative; }
 .card .bulbs::before { content: ""; position: absolute; left: 6px; right: 6px; top: 3px; height: 2px; background: #2e3b37; border-radius: 2px; }
 .card .bulbs .bulb { transform: scale(.82); margin: 0 -2px; }
 .card .chev { flex: none; width: 30px; height: 30px; border-radius: 99px; display: grid; place-items: center; border: 1px solid var(--line-2); transition: transform .3s ease, background .3s ease; margin-top: 2px; }
 .card.open .chev { transform: rotate(180deg); background: rgba(246,239,225,.08); }
-.card .hook { margin: 12px 0 0; color: var(--paper-dim); font-size: 14.5px; line-height: 1.45; }
+.card .hook { margin: 8px 0 0; color: var(--paper-dim); font-size: 14.5px; line-height: 1.45; }
 .card.open .hook { display: none; } /* the testimony below repeats it */
 .card .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
 .card.open .more { grid-template-rows: 1fr; }
@@ -218,16 +234,6 @@ header.hero { padding: 18px 0 34px; text-align: center; }
 .verdict-box .match { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .verdict-box .match a { color: var(--gold); cursor: pointer; }
 
-/* ---------- Test teaser ---------- */
-.teaser {
-  display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
-  padding: clamp(20px, 4vw, 32px); border-radius: 26px;
-  background: linear-gradient(120deg, rgba(227,185,90,.16), rgba(158,31,42,.18));
-  border: 1px solid rgba(227,185,90,.35);
-}
-.teaser h2 { font-size: clamp(24px, 3.6vw, 34px); }
-.teaser p { margin: 8px 0 0; color: var(--paper-dim); }
-@media (max-width: 640px) { .teaser { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -242,8 +248,6 @@ header.hero { padding: 18px 0 34px; text-align: center; }
 
 <header class="hero">
   <div class="wrap">
-    <div class="wire" id="heroWire" aria-hidden="true"></div>
-    <div class="kicker">The official faffi.ng rulebook</div>
     <h1>Is it a <em>Christmas</em> film?</h1>
     <div class="stage">
       <div class="mn" id="mn"></div>
@@ -258,12 +262,11 @@ header.hero { padding: 18px 0 34px; text-align: center; }
         </div>
       </div>
     </div>
-    <p class="lede">Four trials prove it's a Christmas film. A fifth is for the purists. Anything else is just a film that happens in December. Rulings are final and binding on anyone under ten.</p>
+    <p class="lede">Four tests. No appeals. Fail one and it's just a film that happens to be in December. Rulings are binding on anyone under ten.</p>
     <div class="cta">
-      <a class="btn gold" href="/xmas/test/">Sit the test →</a>
-      <a class="btn" href="#films">See the rulings</a>
+      <a class="btn gold" href="#films">The verdicts</a>
+      <a class="btn" href="/xmas/test/">Sit the test →</a>
     </div>
-    <div class="hero-stats" id="heroStats"></div>
   </div>
 </header>
 
@@ -272,11 +275,11 @@ header.hero { padding: 18px 0 34px; text-align: center; }
     <div class="wrap">
       <div class="sec-head">
         <h2><small>The criteria</small>Harder to pass than a kidney stone</h2>
-        <p class="sec-note">Four tests, applied without mercy. A fifth for the purists. No appeals.</p>
       </div>
       <div class="rules" id="rulesGrid"></div>
-      <div class="rulings">
-        <h4>Rulings of the court</h4>
+      <details class="rulings">
+        <summary>The small print. Yes, it's binding.</summary>
+        <div class="fine">
         <p><strong>Shopping-centre Santas don't count</strong> unless the film says they're the real one (see <em>Miracle on 34th Street</em>).</p>
         <p><strong>A Grinch in a Santa suit is still a Grinch.</strong> So is a dead terrorist in a Santa hat.</p>
         <p><strong>Father Christmas, Kris Kringle, Sandy Claws and Nick</strong> all square the M. The court isn't fussy about names.</p>
@@ -286,11 +289,12 @@ header.hero { padding: 18px 0 34px; text-align: center; }
         <p class="ears-rule"><strong>Little ears</strong> <span class="ears back" data-hat><b>?</b></span> marks films where someone says Santa isn't real, so a parent can be ready. Amber: the film wins the belief back. <span class="ears hard" data-hat><b>?</b></span> Red: it doesn't.</p>
         <p><strong>Rulings are final.</strong> Arguing with them at bedtime is contempt of court. So is “but it's got snow in it”.</p>
         <p><strong>Why not cubed?</strong> Mrs Claus would be the third M. No film has made her the lead yet. The court is waiting.</p>
-      </div>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section id="films" style="padding-top:10px">
+  <section id="films" style="padding-top:4px">
     <div class="wrap">
       <div class="board-top">
         <div class="tabs" role="tablist" aria-label="Lists">
@@ -318,7 +322,7 @@ header.hero { padding: 18px 0 34px; text-align: center; }
     <div class="wrap">
       <div class="sec-head">
         <h2><small>Bring your own film</small>Put it on trial</h2>
-        <p class="sec-note">Name the film and light the bulbs. The court will rule.</p>
+        <p class="sec-note">Name the film, light the bulbs, accept the verdict.</p>
       </div>
       <div class="trial">
         <div>
@@ -336,17 +340,6 @@ header.hero { padding: 18px 0 34px; text-align: center; }
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="teaser">
-        <div>
-          <h2>Can you tell XMAS from XM²AS?</h2>
-          <p>Learn the test by following the star, then sit the eXAMS: ten films, three verdicts, no conferring.</p>
-        </div>
-        <a class="btn gold" href="/xmas/test/">Sit the test →</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -356,29 +349,29 @@ header.hero { padding: 18px 0 34px; text-align: center; }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=15"></script>
+<script src="/xmas/xmas.js?v=16"></script>
 <script>
 (() => {
 "use strict";
 const { CRIT, KEYS, BASE, FILMS, lists, label, $, esc, bulb } = XMAS;
 
 /* ---- Hero ---- */
-XMAS.wire($("#heroWire"));
 document.querySelectorAll("[data-hat]").forEach(e => e.insertAdjacentHTML("afterbegin", XMAS.HAT));
 XMAS.mnemonic($("#mn"), $("#mnCap"));
-$("#heroStats").innerHTML = [
-  [lists.xmas.length, "are XMAS"],
-  [lists.sq.length, "are XM²AS"],
-  [lists.bench.length, "on the bench"],
-].map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join("");
 
+// One line each. The long versions live in xmas.js (the test page uses them).
+const SHORT = {
+  X: ["Christmas is threatened", "Real jeopardy. A burnt sprout doesn't count."],
+  M: ["Someone says “Christmas”", "Out loud. “The holidays” is not a word we use here."],
+  A: ["Set at Christmas", "Finale included. One tree in one scene is set dressing."],
+  S: ["Christmas is saved", "Actually saved. Snow optional, strongly recommended."],
+  2: ["Santa is in it", "The real one. A bloke in a suit is just a bloke."],
+};
 $("#rulesGrid").innerHTML = KEYS.map(k => `
-  <article class="rule ${CRIT[k].purist ? "purist" : ""}" style="--c:var(--k-${k})">
-    ${CRIT[k].purist ? '<span class="tag">Purists only</span>' : ""}
+  <article class="rule ${CRIT[k].purist ? "purist" : ""}" style="--c:var(--k-${k})" title="${esc(CRIT[k].d)}">
     <span class="letter">${k === "2" ? "M<sup>2</sup>" : k}</span>
-    <span class="word">${esc(CRIT[k].w)}</span>
-    <h3>${esc(CRIT[k].t)}</h3>
-    <p>${esc(CRIT[k].d)}</p>
+    <h3>${SHORT[k][0]}</h3>
+    <p>${SHORT[k][1]}</p>
   </article>`).join("");
 $("#n-xmas").textContent = `X·M·A·S · ${lists.xmas.length}`;
 $("#n-sq").textContent = `Purists · ${lists.sq.length}`;
@@ -389,9 +382,9 @@ const state = { tab: "xmas", q: "", sort: "year", open: new Set() };
 const SORTS = { year: "By year", title: "A–Z" };
 const TABNAME = { xmas: "XMAS", sq: "XM²AS", bench: "the Bench" };
 const INTRO = {
-  xmas: { need: k => k !== "2", text: "Every film that lights X, M, A and S. Yes, Die Hard is on it. The ones that also pass the purists' M² get a gold stamp." },
-  sq: { need: () => true, text: "The purists' list. All five lit: Christmas threatened, Christmas saved, and the Man Himself on screen, so the one M sparkles. The hardest list in the building." },
-  bench: { need: null, text: "Films people swear are Christmas films. Each one fails at least one test. Tap a film to see exactly where it went wrong." },
+  xmas: { need: k => k !== "2", text: "All four lit. Yes, Die Hard. A gold stamp means it's XM²AS too." },
+  sq: { need: () => true, text: "All five, Santa included. The hardest list in the building." },
+  bench: { need: null, text: "Films people swear are Christmas films. They are wrong. Tap one to find out how wrong." },
 };
 const sortKey = t => t.replace(/^(The|A|An) /i, "");
 
