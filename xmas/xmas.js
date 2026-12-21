@@ -297,8 +297,12 @@ const LITTLE_EARS = {
   "Krampus|2015": { back: false, n: "Max's family mock his letter to Santa and he stops believing. It does not go well." },
 };
 
+// Anchor for each film: #die-hard-1988, #its-a-wonderful-life-1946 …
+const slugify = (t, y) => t.toLowerCase().replace(/['’!.]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + y;
+
 FILMS.forEach((f, i) => {
   f.id = i;
+  f.slug = slugify(f.t, f.y);
   f.ears = LITTLE_EARS[`${f.t}|${f.y}`] || null;
   f.has = k => f.c.includes(k);
   f.xmas = !f.bench && BASE.every(k => f.has(k));

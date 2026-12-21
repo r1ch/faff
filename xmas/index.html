@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Is it a Christmas film? XMAS, or XM²AS · faffi.ng</title>
-<meta name="description" content="Four tests spell XMAS: eXistential threat, Mentioned, At Christmas, Saved. Put the Man Himself in it and the M is squared: XM²AS. 33 films pass, 17 are squared, 12 sit on the bench.">
+<meta name="description" content="Four trials prove it's a Christmas film: eXistential threat, Mentioned, At Christmas, Saved. A fifth, the Man Himself, is for the purists. Anything else is just a film that happens in December.">
 <link rel="canonical" href="https://faffi.ng/xmas/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="faffi.ng">
@@ -148,6 +148,15 @@ header.hero { padding: 18px 0 34px; text-align: center; }
 .card dt.no { background: transparent; color: var(--red); border: 1px solid rgba(224,65,75,.5); line-height: 20px; }
 .card dd { margin: 0; font-size: 14px; color: var(--paper-dim); }
 .card dd strong { color: var(--paper); font-weight: 600; }
+.card { scroll-margin-top: 150px; }
+.card.flash { animation: flash 1.8s ease-out; }
+@keyframes flash { 0%, 30% { box-shadow: 0 0 0 2px var(--gold), 0 0 40px rgba(227,185,90,.45); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .card.flash { animation: none; outline: 2px solid var(--gold); } }
+.card .permalink { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 18px 16px; font-size: 12.5px; }
+.card .permalink a { color: var(--muted); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, Menlo, monospace; }
+.card .permalink a:hover { color: var(--gold); }
+.card .permalink button { flex: none; appearance: none; cursor: pointer; border: 1px solid var(--line-2); background: transparent; color: var(--paper-dim); border-radius: 99px; padding: 6px 12px; font: 600 12px/1 var(--sans); max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card .permalink button:hover { border-color: var(--gold); color: var(--paper); }
 .card dt.ears-dt { background: rgba(255,194,61,.16); border: 1px solid rgba(255,194,61,.45); display: grid; place-items: center; height: 22px; }
 .card dt.ears-dt.hard { background: rgba(224,65,75,.16); border-color: rgba(224,65,75,.55); }
 .card dt.ears-dt svg { width: 15px; height: 15px; }
@@ -241,7 +250,7 @@ header.hero { padding: 18px 0 34px; text-align: center; }
       <div class="mn-caption" id="mnCap">
         <div data-base>
           <div class="word" style="color:var(--paper)">Four tests spell XMAS</div>
-          <div class="gloss"><b style="color:var(--k-X)">X</b> e<b style="color:var(--k-X)">X</b>istential · <b style="color:var(--k-M)">M</b>entioned · <b style="color:var(--k-A)">A</b>t Christmas · <b style="color:var(--k-S)">S</b>aved</div>
+          <div class="gloss">e<b style="color:var(--k-X)">X</b>istential · <b style="color:var(--k-M)">M</b>entioned · <b style="color:var(--k-A)">A</b>t Christmas · <b style="color:var(--k-S)">S</b>aved</div>
         </div>
         <div data-sq hidden>
           <div class="word" style="color:var(--gold)">For the purists: M²</div>
@@ -249,7 +258,7 @@ header.hero { padding: 18px 0 34px; text-align: center; }
         </div>
       </div>
     </div>
-    <p class="lede">A film that passes all four is XMAS: a proper Christmas film. For the purists, the real Santa has to be in it as well, and the M counts twice: XM²AS. Everything else is just a film that happens in December.</p>
+    <p class="lede">Four trials prove it's a Christmas film. A fifth is for the purists. Anything else is just a film that happens in December.</p>
     <div class="cta">
       <a class="btn gold" href="/xmas/test/">Sit the test →</a>
       <a class="btn" href="#films">See the rulings</a>
@@ -348,7 +357,7 @@ header.hero { padding: 18px 0 34px; text-align: center; }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=11"></script>
+<script src="/xmas/xmas.js?v=12"></script>
 <script>
 (() => {
 "use strict";
@@ -402,7 +411,7 @@ function card(f, i) {
   if (f.ears) rows.push(`<div><dt class="ears-dt ${f.ears.back ? "back" : "hard"}">${XMAS.HAT}</dt><dd><strong>Little ears${f.ears.back ? "" : ", and it's not pulled back"}.</strong> ${esc(f.ears.n)}</dd></div>`);
   const hook = f.bench ? f.f.split(". ")[0] + "." : f.j;
   return `
-  <article class="card ${f.sq ? "is-sq" : ""} ${f.bench ? "benched" : ""} ${open ? "open" : ""}" style="--i:${Math.min(i, 14) * 35}ms" data-id="${f.id}">
+  <article class="card ${f.sq ? "is-sq" : ""} ${f.bench ? "benched" : ""} ${open ? "open" : ""}" id="${f.slug}" style="--i:${Math.min(i, 14) * 35}ms" data-id="${f.id}">
     <button class="face" aria-expanded="${open}" aria-controls="more-${f.id}">
       <div class="row1">
         <div>
@@ -416,7 +425,8 @@ function card(f, i) {
       </div>
       <p class="hook">${esc(hook)}</p>
     </button>
-    <div class="more" id="more-${f.id}"><div><dl>${rows.join("")}</dl></div></div>
+    <div class="more" id="more-${f.id}"><div><dl>${rows.join("")}</dl>
+      <div class="permalink"><a href="#${f.slug}">#${f.slug}</a><button type="button" data-copy="${f.slug}">Copy link</button></div></div></div>
   </article>`;
 }
 
@@ -463,13 +473,40 @@ $("#grid").addEventListener("click", e => {
   open ? state.open.add(id) : state.open.delete(id);
   c.classList.toggle("open", open);
   face.setAttribute("aria-expanded", open);
+  history.replaceState(null, "", "#" + (open ? FILMS[id].slug : state.tab));
+});
+$("#grid").addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  const url = `${location.origin}/xmas/#${b.dataset.copy}`;
+  try { await navigator.clipboard.writeText(url); b.textContent = "Copied"; }
+  catch (_) { b.textContent = url; }
+  setTimeout(() => { b.textContent = "Copy link"; }, 1800);
 });
 $("#q").addEventListener("input", e => { state.q = e.target.value; renderBoard(false); });
 $("#sort").addEventListener("click", () => { state.sort = state.sort === "year" ? "title" : "year"; renderBoard(); });
 // links shared under earlier names
 const LEGACY = { basic: "xmas", purist: "sq", star: "xmas", roast: "sq", squared: "sq" };
-const fromHash = () => { const h = location.hash.slice(1); return LEGACY[h] || h; };
-addEventListener("hashchange", () => { const h = fromHash(); if (lists[h]) { setTab(h, false); $("#films").scrollIntoView(); } });
+const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); return LEGACY[h] || h; };
+// a film anchor: exact (#die-hard-1988), or without the year (#die-hard → the earliest)
+const filmFor = h => FILMS.find(f => f.slug === h) || FILMS.filter(f => f.slug.replace(/-\d{4}$/, "") === h).sort((a, b) => a.y - b.y)[0];
+function openFilm(f) {
+  state.tab = f.verdict; state.q = ""; $("#q").value = "";
+  state.open.add(f.id);
+  renderBoard(false);
+  history.replaceState(null, "", "#" + f.slug);
+  const el = document.getElementById(f.slug);
+  if (!el) return;
+  el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+}
+function route(first) {
+  const h = fromHash();
+  if (lists[h]) { setTab(h, false); if (!first) $("#films").scrollIntoView(); return true; }
+  const f = h && filmFor(h);
+  if (f) { openFilm(f); return true; }
+  return false;
+}
+addEventListener("hashchange", () => route(false));
 
 /* ---- Trial ---- */
 const QTEXT = {
@@ -515,7 +552,7 @@ function judge() {
   const q = name.toLowerCase();
   const hit = (q.length >= 3 && FILMS.find(f => f.t.toLowerCase() === q)) || (q.length >= 4 && FILMS.find(f => f.t.toLowerCase().includes(q)));
   $("#vMatch").innerHTML = hit
-    ? `The court has already ruled on <em>${esc(hit.t)}</em> (${hit.y}). <a data-load="${hit.id}">Load the evidence</a> · <a href="#${hit.verdict}">See it</a>`
+    ? `The court has already ruled on <em>${esc(hit.t)}</em> (${hit.y}). <a data-load="${hit.id}">Load the evidence</a> · <a href="#${hit.slug}">See it</a>`
     : "";
 }
 $("#qs").addEventListener("change", judge);
@@ -528,8 +565,7 @@ $("#vMatch").addEventListener("click", e => {
   judge();
 });
 
-state.tab = lists[fromHash()] ? fromHash() : "xmas";
-renderBoard();
+if (!route(true)) { state.tab = "xmas"; renderBoard(); }
 judge();
 XMAS.snow();
 })();

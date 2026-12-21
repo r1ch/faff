@@ -336,7 +336,7 @@ header.hero { padding: 26px 0 30px; text-align: center; }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=11"></script>
+<script src="/xmas/xmas.js?v=12"></script>
 <script>
 (() => {
 "use strict";
@@ -411,7 +411,7 @@ function court() {
   const f = FILMS.find(f => f.t.toLowerCase() === v) || (v.length >= 4 && FILMS.find(f => f.t.toLowerCase().includes(v)));
   if (!f) return "";
   const ruling = f.bench ? "on the Bench" : VERDICT[f.verdict];
-  return `<p style="margin-top:10px;font-size:13.5px;color:var(--muted)">The court ruled <em>${esc(f.t)}</em> (${f.y}) ${ruling}. <a href="/xmas/#${f.verdict}">See the ruling</a></p>`;
+  return `<p style="margin-top:10px;font-size:13.5px;color:var(--muted)">The court ruled <em>${esc(f.t)}</em> (${f.y}) ${ruling}. <a href="/xmas/#${f.slug}">See the ruling</a></p>`;
 }
 function renderJourney() {
   const done = ["xmas", "sq", "plain"].includes(st.phase);
