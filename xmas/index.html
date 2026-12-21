@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Is it a Christmas film? XMAS, or XM²AS · faffi.ng</title>
-<meta name="description" content="Four trials prove it's a Christmas film: eXistential threat, Mentioned, At Christmas, Saved. A fifth, the Man Himself, is for the purists. Anything else is just a film that happens in December.">
+<meta name="description" content="Die Hard is a Xmas movie. You either already know this or you are wrong. Four tests (eXistential threat, Mentioned, At Christmas, Saved) to guide you towards the light(s).">
 <link rel="canonical" href="https://faffi.ng/xmas/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="faffi.ng">
@@ -29,7 +29,7 @@
 <!-- Twitter / X, and Telegram's large-image hint -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Is it a Christmas film? XMAS, or XM²AS.">
-<meta name="twitter:description" content="eXistential threat, Mentioned, At Christmas, Saved: XMAS. Add the Man Himself: XM²AS.">
+<meta name="twitter:description" content="Die Hard is a Xmas movie. You either already know this or you are wrong.">
 <meta name="twitter:image" content="https://faffi.ng/xmas/og.jpg?v=5">
 <meta name="twitter:image:alt" content="Fairy-light letters XMAS becoming XM²AS">
 
@@ -262,9 +262,9 @@ h2 { font-size: clamp(24px, 3.6vw, 34px); }
         </div>
       </div>
     </div>
-    <p class="lede">Four tests. No appeals. Fail one and it's just a film that happens to be in December. Rulings are binding on anyone under ten.</p>
+    <p class="lede">Look, Die Hard is a Xmas movie. You either already know this or you are wrong. What follows is a tortuous website to guide you towards the light(s).</p>
     <div class="cta">
-      <a class="btn gold" href="#films">The verdicts</a>
+      <a class="btn gold" href="#films">Show me the lights</a>
       <a class="btn" href="/xmas/test/">Sit the test →</a>
     </div>
   </div>
@@ -274,7 +274,7 @@ h2 { font-size: clamp(24px, 3.6vw, 34px); }
   <section id="rules">
     <div class="wrap">
       <div class="sec-head">
-        <h2><small>The criteria</small>Harder to pass than a kidney stone</h2>
+        <h2><small>The criteria</small>Four lights. Die Hard lights all four.</h2>
       </div>
       <div class="rules" id="rulesGrid"></div>
       <details class="rulings">
@@ -322,7 +322,7 @@ h2 { font-size: clamp(24px, 3.6vw, 34px); }
     <div class="wrap">
       <div class="sec-head">
         <h2><small>Bring your own film</small>Put it on trial</h2>
-        <p class="sec-note">Name the film, light the bulbs, accept the verdict.</p>
+        <p class="sec-note">Name the film, light the bulbs, accept the verdict. Then go and watch Die Hard.</p>
       </div>
       <div class="trial">
         <div>
@@ -361,11 +361,11 @@ XMAS.mnemonic($("#mn"), $("#mnCap"));
 
 // One line each. The long versions live in xmas.js (the test page uses them).
 const SHORT = {
-  X: ["Christmas is threatened", "Real jeopardy. A burnt sprout doesn't count."],
+  X: ["Christmas is threatened", "Real jeopardy. Hans Gruber counts. A burnt sprout doesn't."],
   M: ["Someone says “Christmas”", "Out loud. “The holidays” is not a word we use here."],
-  A: ["Set at Christmas", "Finale included. One tree in one scene is set dressing."],
-  S: ["Christmas is saved", "Actually saved. Snow optional, strongly recommended."],
-  2: ["Santa is in it", "The real one. A bloke in a suit is just a bloke."],
+  A: ["Set at Christmas", "The finale too. One tree in one scene is set dressing."],
+  S: ["Christmas is saved", "Actually saved. Snow optional. Shoes optional."],
+  2: ["Santa is in it", "The real one. A bloke in a Santa hat is a bloke in a hat."],
 };
 $("#rulesGrid").innerHTML = KEYS.map(k => `
   <article class="rule ${CRIT[k].purist ? "purist" : ""}" style="--c:var(--k-${k})" title="${esc(CRIT[k].d)}">
@@ -382,9 +382,9 @@ const state = { tab: "xmas", q: "", sort: "year", open: new Set() };
 const SORTS = { year: "By year", title: "A–Z" };
 const TABNAME = { xmas: "XMAS", sq: "XM²AS", bench: "the Bench" };
 const INTRO = {
-  xmas: { need: k => k !== "2", text: "All four lit. Yes, Die Hard. A gold stamp means it's XM²AS too." },
-  sq: { need: () => true, text: "All five, Santa included. The hardest list in the building." },
-  bench: { need: null, text: "Films people swear are Christmas films. They are wrong. Tap one to find out how wrong." },
+  xmas: { need: k => k !== "2", text: "All four lit. Die Hard is here, obviously. A gold stamp means it's XM²AS too." },
+  sq: { need: () => true, text: "All five lit, Santa included. Die Hard isn't here: no Santa. Nobody's perfect." },
+  bench: { need: null, text: "Films people swear are Christmas films. You either already know this or you are wrong. Tap one to see why." },
 };
 const sortKey = t => t.replace(/^(The|A|An) /i, "");
 
