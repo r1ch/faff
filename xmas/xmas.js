@@ -207,16 +207,20 @@ const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;
 const bulb = (k, on, extra = "", style = "") =>
   `<span class="bulb ${on ? "on" : "off"} ${extra}" data-k="${k}"${style ? ` style="${style}"` : ""} title="${label(k)}: ${esc(CRIT[k].w)}${k === "2" ? " (purists only)" : ""}${on ? "" : " (no)"}"><i></i><b>${k === "2" ? "M" : k}</b></span>`;
 
-/* ---- A sagging string of fairy lights spelling XMAS XM²AS XMAS XM²AS ---- */
-const SPELL = ["X", "M", "A", "S", "X", "2", "A", "S", "X", "M", "A", "S", "X", "2", "A", "S"];
-const WORDS = [[0, 4], [4, 8], [8, 12], [12, 16]];
+// Any row of lights is always the four letters of XMAS. If the purists' rule applies, the one M sparkles (M²).
+const word = (has, fail = () => "") =>
+  BASE.map(k => k === "M" && has("2") ? bulb("2", true) : bulb(k, has(k), fail(k))).join("");
+
+/* ---- A sagging string of fairy lights: two XMASes, the second with the purists' sparkling M ---- */
+const SPELL = ["X", "M", "A", "S", "X", "2", "A", "S"];
+const WORDS = [[0, 4], [4, 8]];
 function wire(host) {
   if (!host) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let chase = 0;
   const draw = () => {
     const w = host.clientWidth, h = 70;
-    const n = [4, 8, 12, 16].filter(e => e * 34 <= w).pop() || 4;   // always stop on a whole word
+    const n = w >= 8 * 34 ? 8 : 4;   // two whole words if they fit, else one
     const sag = 22;
     let html = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="M0 6 Q ${w / 2} ${6 + sag * 2} ${w} 6" fill="none" stroke="#2f3d39" stroke-width="2"/></svg>`;
     for (let i = 0; i < n; i++) {
@@ -323,5 +327,5 @@ function snow() {
   document.addEventListener("visibilitychange", () => document.hidden ? cancelAnimationFrame(raf) : go());
 }
 
-window.XMAS = { CRIT, KEYS, BASE, FILMS, lists, VERDICT, label, $, esc, bulb, wire, mnemonic, snow };
+window.XMAS = { CRIT, KEYS, BASE, FILMS, lists, VERDICT, label, $, esc, bulb, word, wire, mnemonic, snow };
 })();

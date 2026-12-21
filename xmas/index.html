@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/xmas/xmas.css?v=7">
+<link rel="stylesheet" href="/xmas/xmas.css?v=8">
 <style>
 /* ---------- Hero ---------- */
 header.hero { padding: 18px 0 34px; text-align: center; }
@@ -342,7 +342,7 @@ header.hero { padding: 18px 0 34px; text-align: center; }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=7"></script>
+<script src="/xmas/xmas.js?v=8"></script>
 <script>
 (() => {
 "use strict";
@@ -374,9 +374,9 @@ const state = { tab: "xmas", q: "", sort: "year", open: new Set() };
 const SORTS = { year: "By year", title: "A–Z" };
 const TABNAME = { xmas: "XMAS", sq: "XM²AS", bench: "the Bench" };
 const INTRO = {
-  xmas: { need: BASE, text: "Every film that lights X, M, A and S. The ones that also pass the purists' M² have a gold stamp." },
-  sq: { need: KEYS, text: "The purists' list. All five lit: Christmas threatened, Christmas saved, and the Man Himself on screen, so the M sparkles twice." },
-  bench: { need: [], text: "Films people swear are Christmas films. Each one fails at least one test. Tap a film for the ruling." },
+  xmas: { need: k => k !== "2", text: "Every film that lights X, M, A and S. The ones that also pass the purists' M² have a gold stamp." },
+  sq: { need: () => true, text: "The purists' list. All five lit: Christmas threatened, Christmas saved, and the Man Himself on screen, so the one M sparkles." },
+  bench: { need: null, text: "Films people swear are Christmas films. Each one fails at least one test. Tap a film for the ruling." },
 };
 const sortKey = t => t.replace(/^(The|A|An) /i, "");
 
@@ -404,7 +404,7 @@ function card(f, i) {
         <span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </div>
       <div class="bulbs" aria-label="Tests: ${KEYS.map(k => CRIT[k].w + (f.has(k) ? " yes" : " no")).join(", ")}">
-        ${KEYS.map(k => bulb(k, f.has(k), f.bench && !f.has(k) && k !== "2" ? "fail" : "")).join("")}
+        ${XMAS.word(f.has, k => f.bench && !f.has(k) ? "fail" : "")}
       </div>
       <p class="hook">${esc(hook)}</p>
     </button>
@@ -416,7 +416,7 @@ function renderBoard(animate = true) {
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === state.tab));
   $("#panel").setAttribute("aria-labelledby", "tab-" + state.tab);
   const intro = INTRO[state.tab];
-  $("#panelIntro").innerHTML = (intro.need.length ? `<span class="need">${intro.need.map(k => bulb(k, true)).join("")}</span>` : "") + `<span>${esc(intro.text)}</span>`;
+  $("#panelIntro").innerHTML = (intro.need ? `<span class="need">${XMAS.word(intro.need)}</span>` : "") + `<span>${esc(intro.text)}</span>`;
   $("#sort").textContent = SORTS[state.sort];
   const q = state.q.trim().toLowerCase();
   let list = lists[state.tab].filter(f => !q || f.t.toLowerCase().includes(q) || String(f.y).includes(q));

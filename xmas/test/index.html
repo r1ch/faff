@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/xmas/xmas.css?v=7">
+<link rel="stylesheet" href="/xmas/xmas.css?v=8">
 <style>
 header.hero { padding: 26px 0 30px; text-align: center; }
 .hero h1 { font-size: clamp(40px, 8.6vw, 96px); margin-bottom: 22px; }
@@ -336,7 +336,7 @@ header.hero { padding: 26px 0 30px; text-align: center; }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=7"></script>
+<script src="/xmas/xmas.js?v=8"></script>
 <script>
 (() => {
 "use strict";
@@ -402,8 +402,8 @@ function filmName() { const v = $("#starFilm").value.trim(); return v ? `“${v}
 const cap = s => s[0].toUpperCase() + s.slice(1);
 function steps() {
   const n = st.phase === "ask" || st.phase === "lost" ? st.step : 4;
-  $("#steps").innerHTML = ORDER.map((k, i) => bulb(k, i < n, st.phase === "lost" && i === st.step ? "fail" : "")).join("") +
-    (st.phase === "sq" ? bulb("2", true) : "") +
+  $("#steps").innerHTML = ORDER.map((k, i) => k === "M" && st.phase === "sq" ? bulb("2", true)
+      : bulb(k, i < n, st.phase === "lost" && i === st.step ? "fail" : "")).join("") +
     `<span class="lbl">${st.phase === "ask" ? `Question ${st.step + 1} of 4` : st.phase === "lost" ? "Lost" : st.phase === "sq" ? "XM²AS" : "XMAS"}</span>`;
 }
 function court() {
@@ -484,9 +484,9 @@ $("#notes").innerHTML = NOTES.map(([k, h, p]) => `<div class="note" style="--c:v
 
 const N = 10, PASS = 7;
 const CH = {
-  bench: { b: "Bench", sub: "Not a Christmas film", bulbs: [] },
-  xmas: { b: "XMAS", sub: "Christmas film, no Santa", bulbs: BASE },
-  sq: { b: "XM²AS", sub: "Purist: Christmas film with Santa", bulbs: KEYS },
+  bench: { b: "Bench", sub: "Not a Christmas film", has: null },
+  xmas: { b: "XMAS", sub: "Christmas film, no Santa", has: k => k !== "2" },
+  sq: { b: "XM²AS", sub: "Purist: Christmas film with Santa", has: () => true },
 };
 const ex = { qs: [], i: 0, score: 0, answers: [], phase: "intro" };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -530,7 +530,7 @@ function examHTML() {
   const choices = Object.entries(CH).map(([v, c]) => {
     const cls = ans ? (v === f.verdict ? "right" : v === ans.pick ? "wrong" : "") : "";
     return `<button class="choice c-${v} ${cls}" data-pick="${v}" ${ans ? "disabled" : ""}>
-      <span class="mini">${c.bulbs.length ? c.bulbs.map(k => bulb(k, true)).join("") : bulb("X", false, "fail") + bulb("S", false, "fail")}</span>
+      <span class="mini">${c.has ? XMAS.word(c.has) : bulb("X", false, "fail") + bulb("S", false, "fail")}</span>
       <b>${c.b}</b><span class="sub">${c.sub}</span></button>`;
   }).join("");
   let reveal = "";
@@ -538,7 +538,7 @@ function examHTML() {
     const why = f.bench ? f.f : f.sq ? `All five lit, M squared. The Man Himself: ${f.s}` : `X, M, A and S, but the M stays single. ${f.s}`;
     reveal = `<div class="reveal">
       <div class="head"><span class="res ${ans.ok ? "ok" : "bad"}">${ans.ok ? "Correct." : `No. It's ${f.verdict === "bench" ? "on the Bench" : CH[f.verdict].b}.`}</span>
-      <span class="bulbs">${KEYS.map(k => bulb(k, f.has(k), f.bench && !f.has(k) && k !== "2" ? "fail" : "")).join("")}</span></div>
+      <span class="bulbs">${XMAS.word(f.has, k => f.bench && !f.has(k) ? "fail" : "")}</span></div>
       <p>${esc(why)}</p>
       <button class="btn gold next" data-x="next">${ex.i === N - 1 ? "See your grade" : "Next film →"}</button>
     </div>`;
