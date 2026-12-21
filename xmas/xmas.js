@@ -1,9 +1,10 @@
-/* Shared by /xmas/ and /xmas/test/: the rules (XMAS, XM²AS), the films, and the furniture. */
+/* Shared by every page under /xmas/: the rules (XMAS, and XM²AS for purists), the court's film rulings,
+   and the furniture (bulbs, the light string, the hero tiles, snow). */
 (() => {
 "use strict";
 
-// XMAS = the four basic tests. Light M a second time (the Man Himself) and it's XMAS squared: XM²AS.
-// Key "2" is the squared M.
+// XMAS = the four basic tests. Purists also need the Man Himself, which counts the M twice: XM²AS.
+// Key "2" is that second M.
 const CRIT = {
   X: { w: "eXistential", t: "Christmas is threatened", d: "An existential threat: jeopardy that could ruin Christmas, for one person or for everyone." },
   M: { w: "Mentioned", t: "Someone says “Christmas”", d: "Mentioned out loud, by name. Not “the holidays”. Not “Yuletide”. Christmas." },
@@ -187,8 +188,24 @@ const FILMS = [
     f: "Fails X and S. A sad Christmas, a better New Year, and nobody saves it. Wonderful, though." },
 ];
 
+// Little ears: someone in the film says (or shows) that Santa isn't real. A parent may want to know.
+// back = the film wins the belief back by the end.
+const LITTLE_EARS = {
+  "Miracle on 34th Street|1947": { back: true, n: "Susan has been raised not to believe, and her mum tells her Santa is a myth. The whole film is spent changing their minds." },
+  "Miracle on 34th Street|1994": { back: true, n: "Susan's mum has told her Santa is just a story. The court case puts that right." },
+  "The Santa Clause|1994": { back: true, n: "Charlie's mum and stepdad tell him Santa isn't real. They come round." },
+  "Elf|2003": { back: true, n: "Buddy loudly unmasks a shopping-centre Santa in front of a queue of children (“You sit on a throne of lies!”). The real one turns up later." },
+  "The Polar Express|2004": { back: true, n: "It's about a boy who has stopped believing, and says so. He's won back, but it's the whole plot." },
+  "The Christmas Chronicles|2018": { back: true, n: "Teddy tells his little sister Santa isn't real. Santa proves him wrong." },
+  "Klaus|2019": { back: true, n: "Shows the legend being started by a postman and a toymaker, which may prompt questions. The ending keeps the magic." },
+  "Gremlins|1984": { back: false, n: "Kate explains how she found out there's no Santa Claus: her dad died in the chimney, in a Santa suit. Not pulled back. At all." },
+  "Rise of the Guardians|2012": { back: true, n: "The villain's plan is to make children stop believing, and for a while it works on all but one. Pulled back." },
+  "Krampus|2015": { back: false, n: "Max's family mock his letter to Santa and he stops believing. It does not go well." },
+};
+
 FILMS.forEach((f, i) => {
   f.id = i;
+  f.ears = LITTLE_EARS[`${f.t}|${f.y}`] || null;
   f.has = k => f.c.includes(k);
   f.xmas = !f.bench && BASE.every(k => f.has(k));
   f.sq = f.xmas && f.has("2");
@@ -211,6 +228,11 @@ const bulb = (k, on, extra = "", style = "") =>
 const word = (has, fail = () => "") =>
   BASE.map(k => k === "M" && has("2") ? bulb("2", true) : bulb(k, has(k), fail(k))).join("");
 
+// The little-ears badge: a Santa hat with a question mark. Amber if the film wins the belief back, red if not.
+const HAT = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18.5C5 10 9.5 4.5 15.5 5c2.6.2 4 2.4 3.6 4.8-1.8-1.6-4.6-1.2-5.6 1.4L12 18.5z" fill="#e0414b"/><rect x="2" y="17" width="13" height="4.6" rx="2.3" fill="#f6efe1"/><circle cx="19.4" cy="10.6" r="2.3" fill="#f6efe1"/></svg>`;
+const ears = (f, withText = false) => !f.ears ? "" :
+  `<span class="ears ${f.ears.back ? "back" : "hard"}" title="Little ears: someone says Santa isn't real${f.ears.back ? ", but the film wins it back" : ", and it isn't pulled back"}">${HAT}<b>?</b>${withText ? `<em>Little ears</em>` : ""}</span>`;
+
 /* ---- A sagging string of fairy lights: two XMASes, the second with the purists' sparkling M ---- */
 const SPELL = ["X", "M", "A", "S", "X", "2", "A", "S"];
 const WORDS = [[0, 4], [4, 8]];
@@ -228,7 +250,6 @@ function wire(host) {
       html += `<span class="lamp" style="left:${x}px;top:${y - 2}px">${bulb(SPELL[i], true, Math.random() < .35 ? "twinkle" : "", `--d:${(Math.random() * 3.6).toFixed(2)}s`)}</span>`;
     }
     host.innerHTML = html;
-    host.setAttribute("aria-label", SPELL.slice(0, n).map(label).join(""));
     const lamps = [...host.querySelectorAll(".bulb")];
     const words = WORDS.filter(([, e]) => e <= n);
     clearInterval(chase);
@@ -327,5 +348,5 @@ function snow() {
   document.addEventListener("visibilitychange", () => document.hidden ? cancelAnimationFrame(raf) : go());
 }
 
-window.XMAS = { CRIT, KEYS, BASE, FILMS, lists, VERDICT, label, $, esc, bulb, word, wire, mnemonic, snow };
+window.XMAS = { CRIT, KEYS, BASE, FILMS, lists, VERDICT, label, $, esc, bulb, word, ears, HAT, wire, mnemonic, snow };
 })();

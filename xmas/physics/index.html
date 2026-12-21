@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>On the Electrodynamics of Christmas: E = mc² was XM²AS all along · faffi.ng</title>
-<meta name="description" content="A rigorous proof, via Lorentz contraction, dimensional analysis and the fact that time is money, that Einstein's E = mc² is a misprint for XM²AS. Has not survived peer review.">
+<meta name="description" content="A rigorous proof, from four axioms, that Einstein's E = mc² is a misprint for XM²AS. With Lorentz contraction (Christmas approaches at √65/9 c), dimensional analysis (time is the square root of evil) and a closed-form integral showing a year of waiting lasts π/2 years.">
 <link rel="canonical" href="https://faffi.ng/xmas/physics/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="faffi.ng">
@@ -47,7 +47,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/xmas/xmas.css?v=8">
+<link rel="stylesheet" href="/xmas/xmas.css?v=9">
 <style>
 :root { --ink: #1e1b16; --ink-2: #4a443a; --paper-c: #f7f1e3; --paper-edge: #e8dfca; --pen: #c62828; --rule-c: #d9cfb8; }
 .sheet-wrap { padding: 26px 0 40px; }
@@ -137,7 +137,21 @@ aside.ref .rep { display: block; color: #1f4e8c; margin-top: 4px; }
 .footnotes ol, .refs ol { padding-left: 1.4em; margin: 6px 0 0; }
 .footnotes li, .refs li { margin-bottom: 6px; }
 .refs h3, .footnotes h3 { font: 700 12px/1 "Inter", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
-.qed { text-align: right; font-size: 1.3em; }
+.qed { float: right; margin-left: 12px; }
+.def, .ax, .thm, .rem { margin: 14px 0; }
+.thm { font-style: italic; }
+.thm b, .def b, .ax b, .rem b { font-style: normal; }
+.proof { margin: -6px 0 16px; overflow: hidden; }
+.proof > i:first-child { margin-right: .3em; }
+.rem { font-size: .96em; color: var(--ink-2); }
+.steps-wrap { overflow-x: auto; margin: 10px 0 6px; }
+table.steps, table.dims { border-collapse: collapse; width: 100%; font-size: .95em; }
+table.steps th, table.dims th { font: 700 11px/1.3 "Inter", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); text-align: left; padding: 6px 10px; border-bottom: 1.5px solid var(--ink); }
+table.steps td, table.dims td { padding: 8px 10px; border-bottom: 1px solid var(--rule-c); vertical-align: top; }
+table.steps td:first-child { color: var(--ink-2); white-space: nowrap; width: 2.6em; }
+table.steps td.m { white-space: nowrap; font-size: 1.12em; }
+table.steps td.gold { color: #9c6b00; font-weight: 700; }
+table.steps td:last-child { color: var(--ink-2); font-size: .92em; }
 .back { text-align: center; margin-top: 28px; }
 </style>
 </head>
@@ -154,94 +168,127 @@ aside.ref .rep { display: block; color: #1f4e8c; margin-top: 4px; }
 <main class="sheet-wrap">
   <div class="wrap">
     <article class="sheet">
-      <div class="ident"><span><b>faffXiv:2612.25001</b> [festive-ph]</span><span>25 Dec 2026</span></div>
+      <div class="ident"><span><b>faffXiv:2612.25001v2</b> [festive-ph]</span><span>25 Dec 2026</span></div>
       <div class="stampbox">Rejected<br>Referee 2</div>
 
       <h1>On the Electrodynamics of Christmas</h1>
-      <p class="sub">or, a proof that <span class="mi">E</span> = <span class="mi">mc</span><sup>2</sup> was XM<sup>2</sup>AS all along</p>
+      <p class="sub">or, a proof that <i>E</i> = <i>mc</i><sup>2</sup> was XM<sup>2</sup>AS all along</p>
       <div class="authors">The faffi.ng Court of Christmas</div>
       <div class="affil">Physics Division (est. this afternoon)</div>
-      <div class="dates">Received 24 December 2026 · Accepted 25 December 2026, under protest</div>
+      <div class="dates">Received 24 December 2026 · Revised 25 December 2026 · Accepted under protest</div>
 
       <div class="abstract">
-        <b>Abstract.</b> Einstein's 1905 result<sup class="fn">[1]</sup>, <span class="mi">E</span> = <span class="mi">mc</span><sup>2</sup>, is widely held to relate energy to mass. We show that it is in fact a transcription error for XM<sup>2</sup>AS, the purist criterion for a Christmas film. Our proof uses only the most rigorous tools available to us: Lorentz contraction, dimensional analysis, the observation that time is money, and a reading of the Bible that skips three words. We further explain why Christmas arrives faster every year, why the last week of Advent lasts a month, and how Santa gets round the whole world in one night.
+        <b>Abstract.</b> Einstein's 1905 result<sup class="fn">[1]</sup>, <i>E</i> = <i>mc</i><sup>2</sup>, is widely held to relate energy to mass. We show that it is in fact a transcription error for XM<sup>2</sup>AS, the purist criterion for a Christmas film. From four axioms (one due to Franklin, one to St Paul, one to Noether, and one to your nan) we prove the main result in six lines. We then show that Christmas approaches at exactly <i>β</i> = √65 / 9 of the speed of light, that time has the dimensions of the square root of evil, and, by an elementary integral, that a year of waiting for Christmas is experienced as precisely <i>π</i>/2 years.
       </div>
 
       <h2><span class="n">1</span>Introduction</h2>
-      <p>The court has ruled that a Christmas film must pass four tests, spelling XMAS: an e<b>X</b>istential threat, Christmas <b>M</b>entioned by name, set <b>A</b>t Christmas, and Christmas <b>S</b>aved. The purist standard adds a fifth, the Man Himself, which is also an M. Two Ms make M<sup>2</sup>, so the purist word is XM<sup>2</sup>AS.</p>
-      <p>Critics have called the squared M "a cheat", "a pun" and "not how exponents work". In this paper we show it is none of these things. It is <em>physics</em>.</p>
+      <p>The court has ruled that a Christmas film must pass four tests, spelling XMAS: an e<b>X</b>istential threat, Christmas <b>M</b>entioned by name, set <b>A</b>t Christmas, and Christmas <b>S</b>aved. The purist standard adds a fifth, the Man Himself, which is also an M. The M is therefore counted twice, and the purist word is XM<sup>2</sup>AS.</p>
+      <p>Critics have called the squared M “a cheat”, “a pun” and “not how exponents work”. In this paper we show it is none of these things. It is <em>physics</em>.</p>
 
-      <h2><span class="n">2</span>Derivation</h2>
-      <p>We begin with the most famous equation in history:</p>
-      <div class="eq"><div class="f"><i>E</i> = <i>mc</i><sup>2</sup></div><div class="no">(1)</div></div>
-
+      <h2><span class="n">2</span>Festive units and axioms</h2>
+      <div class="def"><b>Definition 1</b> (Festive units)<b>.</b> At Christmas all energy is excitement. We write X for the unit of excitement, with [X] = [<i>E</i>], and fix 1 X as the excitement of one child at 06:00 on 25 December.</div>
       <aside class="ref"><b>Referee 2:</b> E is energy. <span class="rep">Authors: have you met a child at 6am on Christmas morning?</span></aside>
-      <p>At Christmas, all energy is excitement. We therefore adopt festive units, in which <i>E</i> ≡ X, the e<b>X</b>citement of one child at 6am on the 25th. (One X is roughly the energy released when a stocking is found to contain a satsuma <em>and</em> chocolate coins.)</p>
-      <div class="eq"><div class="f">X = <i>mc</i><sup>2</sup></div><div class="no">(2)</div></div>
+      <div class="def"><b>Definition 2</b> (Indicator letters)<b>.</b> A, S ∈ {0, 1}, where A = 1 if and only if it is Christmas, and S = 1 if and only if Christmas has been saved.</div>
+      <div class="def"><b>Definition 3</b> (The Man Himself)<b>.</b> M := <i>m</i><sub>0</sub> + <i>N m</i><sub>pie</sub>, where <i>m</i><sub>0</sub> is Santa's rest mass, <i>N</i> the number of houses visited and <i>m</i><sub>pie</sub> the mass of one mince pie. Since <i>N</i> ≫ 1, M is the heaviest quantity in any equation in which it appears.</div>
 
-      <aside class="ref"><b>Referee 2:</b> There is no "conservation of squares". <span class="rep">Authors: there is now.</span></aside>
-      <p>Next, the mass. Einstein writes a small <i>m</i> because in 1905 he was working in a patent office in Bern, and nobody in a patent office has seen the Man Himself. At Christmas the mass is Santa's, <b>M</b>, and the court counts him twice. By Noether's theorem<sup class="fn">[5]</sup>, in a misreading we will defend to the end, the square is conserved: it cannot be created or destroyed, only moved. It migrates from the lightest thing in the equation to the heaviest. Nothing is heavier than Santa after the mince pies.</p>
-      <div class="eq"><div class="f"><i>m</i><span class="red">c</span><sup class="red">2</sup><span class="implies">→</span><span class="gold">M<sup>2</sup></span><i>c</i></div><div class="no">(3)</div></div>
-      <div class="eq"><div class="f">X = M<sup>2</sup><i>c</i></div><div class="no">(4)</div></div>
+      <p>We adopt the following axioms.</p>
+      <div class="ax"><b>Axiom 1</b> (Franklin<sup class="fn">[2]</sup>)<b>.</b> Time is money: <i>t</i> ≅ £.</div>
+      <div class="ax"><b>Axiom 2</b> (1 Timothy 6:10<sup class="fn">[3]</sup>)<b>.</b> Money is the root of all evil: £ ≅ √<i>V</i>, where <i>V</i> denotes evil.</div>
+      <aside class="ref"><b>Referee 2:</b> It says the <u>love</u> of money is the root of all evil. <span class="rep">Authors: “the love of” was travelling at 0.896c. It contracted. See §4.</span></aside>
+      <div class="ax"><b>Axiom 3</b> (Conservation of Squares<sup class="fn">[5]</sup>)<b>.</b> Under a festive transformation the number of squares in an equation is invariant. A square cannot be created or destroyed, only moved, and it moves to the heaviest factor available.</div>
+      <aside class="ref"><b>Referee 2:</b> There is no “conservation of squares”. <span class="rep">Authors: there is now.</span></aside>
+      <div class="ax"><b>Axiom 4</b> (Togetherness)<b>.</b> At Christmas no term is left on its own side of an equation.</div>
 
+      <h2><span class="n">3</span>Main result</h2>
+      <div class="thm"><b>Theorem 1.</b> <i>E</i> = <i>mc</i><sup>2</sup> ⟹ XM<sup>2</sup>AS.</div>
+      <div class="proof"><i>Proof.</i>
+        <div class="steps-wrap"><table class="steps">
+          <thead><tr><th></th><th>Statement</th><th>Justification</th></tr></thead>
+          <tbody>
+            <tr><td>(1)</td><td class="m"><i>E</i> = <i>mc</i><sup>2</sup></td><td>Einstein<sup class="fn">[1]</sup></td></tr>
+            <tr><td>(2)</td><td class="m">X = <i>mc</i><sup>2</sup></td><td>Definition 1</td></tr>
+            <tr><td>(3)</td><td class="m">X = M<sup>2</sup><i>c</i></td><td>Definition 3 replaces <i>m</i> by M, the heaviest factor; by Axiom 3 the square moves from <i>c</i> to M</td></tr>
+            <tr><td>(4)</td><td class="m"><i>c</i> = A · S</td><td>Santa visits every house in one night, so travels at <i>c</i>; and he travels only when A = S = 1 (Definition 2; natural units, Remark 1)</td></tr>
+            <tr><td>(5)</td><td class="m">X = M<sup>2</sup>AS</td><td>(4) in (3)</td></tr>
+            <tr><td>(6)</td><td class="m gold">XM<sup>2</sup>AS</td><td>Axiom 4</td></tr>
+          </tbody>
+        </table></div>
+        <span class="qed">∎</span>
+      </div>
       <aside class="ref"><b>Referee 2:</b> c is a constant. <span class="rep">Authors: so is Santa.</span></aside>
-      <p>Finally, <i>c</i>, the speed of light. Santa visits every house on Earth in one night, so he must travel at <i>c</i>; indeed <i>c</i> is better understood as the speed of Santa. Santa only moves on one night a year: the night it is <b>A</b>t Christmas, and only if Christmas has been <b>S</b>aved. Hence</p>
-      <div class="eq"><div class="f"><i>c</i> = A · S</div><div class="no">(5)</div></div>
-      <p>Substituting (5) into (4):</p>
-      <div class="eq"><div class="f">X = M<sup>2</sup>AS</div><div class="no">(6)</div></div>
-      <p>At Christmas nobody is left on their own, so X moves round the table to sit with the family. An equation with everyone on the same side is not an equation but a statement, and like all statements made at Christmas it is true by tradition:</p>
-      <div class="eq big"><div class="f"><i>E</i> = <i>mc</i><sup>2</sup><span class="implies">⟹</span><span class="gold">XM<sup>2</sup>AS</span></div><div class="no">(7)</div></div>
-      <p class="qed">∎</p>
+      <div class="eq big"><div class="f"><i>E</i> = <i>mc</i><sup>2</sup><span class="implies">⟹</span><span class="gold">XM<sup>2</sup>AS</span></div><div class="no">(1)</div></div>
+      <div class="rem"><b>Remark 1</b> (Natural units)<b>.</b> By Definition 2, <i>c</i> = A·S ∈ {0, 1}. On a saved Christmas, <i>c</i> = 1, in agreement with the convention of every theoretical physicist since the 1930s. On a ruined Christmas, <i>c</i> = 0 and nothing travels at all, Santa included. This is the physical content of the court's test S.</div>
+      <div class="rem"><b>Remark 2</b> (Two Santas)<b>.</b> On a saved Christmas (1) reads X = M<sup>2</sup>: excitement is the square of Santa. Doubling the Santa quadruples the excitement, which is why <em>The Santa Clause</em>, with two, is four times as exciting as a film with one. This agrees with observation.</div>
 
-      <h2><span class="n">3</span>Why it is spelt Xmas: Lorentz contraction</h2>
+      <h2><span class="n">4</span>Why it is spelt Xmas: Lorentz contraction</h2>
       <aside class="ref"><b>Referee 2:</b> X is the Greek letter chi, for Christ. That's why it's Xmas. <span class="rep">Authors: and why do you think it's travelling so fast?</span></aside>
-      <p>An object moving towards you at speed <i>v</i> is shortened along its direction of travel<sup class="fn">[4]</sup>:</p>
-      <div class="eq"><div class="f"><i>L</i> = <i>L</i><sub>0</sub> √(1 − <i>v</i><sup>2</sup>/<i>c</i><sup>2</sup>)</div><div class="no">(8)</div></div>
-      <p>At rest, CHRISTMAS is nine letters long. Everyone agrees that Christmas comes round faster every year, so it is clearly approaching at relativistic speed. Observed head-on, it contracts. At four letters it is XMAS. Setting <i>L</i>/<i>L</i><sub>0</sub> = 4/9 gives</p>
-      <div class="eq"><div class="f"><i>v</i> = √(1 − 16/81) <i>c</i> ≈ 0.896 <i>c</i></div><div class="no">(9)</div></div>
-      <p>So Christmas is approaching at 89.6% of the speed of light. Try it yourself:</p>
+      <p>An object approaching at speed <i>v</i> = <i>βc</i> is shortened along its direction of travel<sup class="fn">[4]</sup>:</p>
+      <div class="eq"><div class="f"><i>L</i> = <i>L</i><sub>0</sub> √(1 − <i>β</i><sup>2</sup>)</div><div class="no">(2)</div></div>
+      <div class="thm"><b>Proposition 2.</b> Christmas approaches at exactly <i>β</i> = √65 / 9 ≈ 0.8958.</div>
+      <div class="proof"><i>Proof.</i> At rest, CHRISTMAS has length <i>L</i><sub>0</sub> = 9 letters. Observed head-on it reads XMAS, so <i>L</i> = 4. By (2), 4/9 = √(1 − <i>β</i><sup>2</sup>), so <i>β</i><sup>2</sup> = 1 − 16/81 = 65/81. <span class="qed">∎</span></div>
+      <p>This explains the universal observation that Christmas comes round faster every year. Try it:</p>
       <div class="widget" id="w1">
         <div class="wt">Experiment 1 · How fast is Christmas coming?</div>
         <div class="lw"><span id="lwWord">CHRISTMAS</span></div>
         <input type="range" id="beta" min="0" max="0.99" step="0.001" value="0" aria-label="Speed of Christmas as a fraction of c">
-        <div class="row"><span class="muted">Speed of Christmas</span><output id="betaOut">0.000 c</output></div>
-        <div class="row"><span class="muted">Observed length</span><output id="lenOut">9.00 letters</output></div>
+        <div class="row"><span class="muted">Speed of Christmas, <i>β</i></span><output id="betaOut">0.000</output></div>
+        <div class="row"><span class="muted">Observed length, <i>L</i></span><output id="lenOut">9.00 letters</output></div>
       </div>
 
-      <h2><span class="n">4</span>Dimensional analysis: how he does it in one night</h2>
-      <p>It is well known that time is money<sup class="fn">[2]</sup>, and that money is the root of all evil<sup class="fn">[3]</sup>. In dimensional terms:</p>
-      <div class="eq"><div class="f">[<i>t</i>] = [£] = [evil]<sup>½</sup></div><div class="no">(10)</div></div>
-      <aside class="ref"><b>Referee 2:</b> It says the <u>love</u> of money is the root of all evil. <span class="rep">Authors: "the love of" was travelling at 0.896c. It contracted. See §3.</span></aside>
-      <p>so time is the square root of evil. The speed of light is distance over time:</p>
-      <div class="eq"><div class="f"><i>c</i> = <i>d</i> / <i>t</i> = <i>d</i> / √evil</div><div class="no">(11)</div></div>
-      <p>When Christmas is <b>S</b>aved, evil goes to zero (the Grinch's heart grows three sizes, Hans Gruber falls off a building, the Wet Bandits are arrested). Therefore <i>c</i> → ∞, and Santa can reach every chimney on Earth in a single night without needing a wormhole. This also explains why Christmas Day goes so fast: with no evil left, there is no time.</p>
-      <p>Note the corollary: a film in which Christmas is <em>not</em> saved has finite <i>c</i>, Santa cannot finish his round, and Christmas is ruined. This is the physical basis for the court's test S, and why <em>Gremlins</em> is on the Bench.</p>
+      <h2><span class="n">5</span>Dimensional analysis: how he does it in one night</h2>
+      <p>Axioms 1 and 2 fix the dimensions of time and money in terms of evil:</p>
+      <div class="steps-wrap"><table class="dims">
+        <thead><tr><th>Quantity</th><th>Symbol</th><th>Dimension</th></tr></thead>
+        <tbody>
+          <tr><td>Evil</td><td><i>V</i></td><td>[<i>V</i>]</td></tr>
+          <tr><td>Money</td><td>£</td><td>[<i>V</i>]<sup>1/2</sup></td></tr>
+          <tr><td>Time</td><td><i>t</i></td><td>[<i>V</i>]<sup>1/2</sup></td></tr>
+          <tr><td>Speed of light (of Santa)</td><td><i>c</i></td><td>[<i>L</i>] [<i>V</i>]<sup>−1/2</sup></td></tr>
+          <tr><td>Excitement</td><td>X</td><td>[M]<sup>2</sup> [<i>L</i>] [<i>V</i>]<sup>−1/2</sup></td></tr>
+        </tbody>
+      </table></div>
+      <div class="thm"><b>Lemma 3.</b> For a round of length <i>d</i>, <i>c</i> = <i>d</i> / √<i>V</i>, and <i>c</i> → ∞ as <i>V</i> → 0<sup>+</sup>.</div>
+      <div class="proof"><i>Proof.</i> <i>c</i> = <i>d</i>/<i>t</i> and <i>t</i> = √<i>V</i> by Axioms 1 and 2. <span class="qed">∎</span></div>
+      <div class="thm"><b>Corollary 4</b> (One night)<b>.</b> If Christmas is saved, Santa's round takes no time at all.</div>
+      <div class="proof"><i>Proof.</i> Saving Christmas removes the evil (the Grinch's heart grows three sizes; Hans Gruber leaves the building, vertically; the Wet Bandits are arrested), so <i>V</i> = 0 and the round takes <i>d</i>/<i>c</i> = 0 by Lemma 3. <span class="qed">∎</span></div>
+      <div class="thm"><b>Corollary 5</b> (Why Christmas Day goes so fast)<b>.</b> On a saved Christmas, <i>t</i> = √<i>V</i> = 0. There is no time.</div>
+      <div class="rem"><b>Remark 3.</b> Conversely, if S = 0 then evil persists, <i>c</i> is finite (by Remark 1, zero) and the round is never finished. This is why <em>Gremlins</em> is on the Bench.</div>
+      <p>Note also from the table that excitement falls as the inverse square root of evil, which is why no one has ever been excited about a tax return; and that it differs from Einstein's energy, [M][<i>L</i>]<sup>2</sup>[<i>t</i>]<sup>−2</sup>, by exactly one M, which is the Man Himself.</p>
 
-      <h2><span class="n">5</span>Time dilation: why Advent lasts a month</h2>
-      <p>For a child, Christmas is the destination, and the closer it gets the faster they are travelling towards it. Taking the child's speed as <i>v</i>/<i>c</i> = 1 − <i>d</i>/365, where <i>d</i> is the number of sleeps left, each day is stretched by the Lorentz factor:</p>
-      <div class="eq"><div class="f">γ = 1 / √(1 − <i>v</i><sup>2</sup>/<i>c</i><sup>2</sup>)</div><div class="no">(12)</div></div>
+      <h2><span class="n">6</span>Time dilation: why Advent lasts a month</h2>
+      <p>For a child, Christmas is the destination, and the closer it gets the faster they travel towards it. We model the child's speed with <i>d</i> sleeps to go as <i>β</i>(<i>d</i>) = 1 − <i>d</i>/365, so each day is stretched by the Lorentz factor</p>
+      <div class="eq"><div class="f"><i>γ</i>(<i>d</i>) = 1 / √(1 − <i>β</i><sup>2</sup>) = 1 / √(<i>x</i>(2 − <i>x</i>)),&nbsp;&nbsp;<i>x</i> = <i>d</i>/365</div><div class="no">(3)</div></div>
       <aside class="ref"><b>Referee 2:</b> You've just made that up. <span class="rep">Authors: ask any parent.</span></aside>
+      <div class="thm"><b>Theorem 6.</b> With <i>D</i> sleeps to go, the remaining wait is experienced as</div>
+      <div class="eq"><div class="f"><i>T</i>(<i>D</i>) = ∫<sub>0</sub><sup><i>D</i></sup> <i>γ</i>(<i>d</i>) d<i>d</i> = 365 [ <i>π</i>/2 + arcsin(<i>D</i>/365 − 1) ] days.</div><div class="no">(4)</div></div>
+      <div class="proof"><i>Proof.</i> Substitute <i>x</i> = <i>d</i>/365. Then <i>T</i> = 365 ∫<sub>0</sub><sup><i>D</i>/365</sup> d<i>x</i> / √(2<i>x</i> − <i>x</i><sup>2</sup>) = 365 ∫ d<i>x</i> / √(1 − (<i>x</i> − 1)<sup>2</sup>) = 365 [arcsin(<i>x</i> − 1)]<sub>0</sub><sup><i>D</i>/365</sup>, and arcsin(−1) = −<i>π</i>/2. The integrand is singular at <i>x</i> = 0 (Christmas Eve, as any parent will confirm) but the singularity is of order <i>x</i><sup>−1/2</sup> and therefore integrable. <span class="qed">∎</span></div>
+      <div class="thm"><b>Corollary 7.</b> (a) A full year of waiting, <i>D</i> = 365, is experienced as 365 · <i>π</i>/2 ≈ 573 days: exactly <i>π</i>/2 years. (b) The last sleep alone, <i>D</i> = 1, is experienced as <i>T</i>(1) ≈ 27 days.</div>
       <div class="widget" id="w2">
         <div class="wt">Experiment 2 · How long does the wait feel?</div>
-        <input type="range" id="sleeps" min="1" max="30" step="1" value="5" aria-label="Sleeps until Christmas">
-        <div class="row"><span class="muted">Sleeps until Christmas</span><output id="sleepsOut">5</output></div>
+        <input type="range" id="sleeps" min="1" max="365" step="1" value="24" aria-label="Sleeps until Christmas">
+        <div class="row"><span class="muted">Sleeps until Christmas, <i>D</i></span><output id="sleepsOut">24</output></div>
         <div class="big-out" id="feels"></div>
         <div class="muted" id="feels2"></div>
       </div>
-      <p>The adult frame is the reverse. An adult is at rest relative to Christmas, so Christmas comes at them at speed, and it contracts:</p>
+      <p>The adult frame is the reverse. An adult is at rest and Christmas comes at them, at a speed we take to grow with age as <i>β</i> = <i>a</i>/90. By (2) the day contracts:</p>
+      <div class="thm"><b>Proposition 8.</b> At age <i>a</i>, Christmas Day lasts 24 √(1 − <i>a</i><sup>2</sup>/8100) hours. At <i>a</i> = 90 it has zero length, which is why grandparents fall asleep after lunch.</div>
       <div class="widget" id="w3">
         <div class="wt">Experiment 3 · How long is your Christmas Day?</div>
         <input type="range" id="age" min="1" max="89" step="1" value="40" aria-label="Your age">
-        <div class="row"><span class="muted">Your age</span><output id="ageOut">40</output></div>
+        <div class="row"><span class="muted">Your age, <i>a</i></span><output id="ageOut">40</output></div>
         <div class="big-out" id="dayLen"></div>
-        <div class="muted">Assuming Christmas approaches at <i>v</i>/<i>c</i> = age/90. At 90, Christmas Day has zero length, which is why grandparents fall asleep after lunch.</div>
       </div>
 
-      <h2><span class="n">6</span>Why not cubed?</h2>
-      <p>A third M would be Mrs Claus. A film in which she is the lead would be XM<sup>3</sup>AS, and by (3) it would require a third, equally heavy mass. The court regards XM<sup>3</sup>AS as theoretically predicted but not yet observed, in the same way the Higgs boson was until 2012. Film-makers are invited to find it.</p>
+      <h2><span class="n">7</span>Uniqueness: why not cubed?</h2>
+      <div class="thm"><b>Proposition 9.</b> XM<sup>3</sup>AS requires a third M of mass comparable to M.</div>
+      <div class="proof"><i>Proof.</i> By Axiom 3 a square attaches only to the heaviest factor; an exponent of 3 needs a third Christmas M of that weight. The only candidate is Mrs Claus. <span class="qed">∎</span></div>
+      <p>No feature film has yet made Mrs Claus the lead. XM<sup>3</sup>AS is therefore predicted but not observed, as the Higgs boson was until 2012. Film-makers are invited to find it.</p>
 
-      <h2><span class="n">7</span>Conclusion</h2>
-      <p>We have shown that <i>E</i> = <i>mc</i><sup>2</sup> was XM<sup>2</sup>AS all along, that Christmas approaches at 0.896<i>c</i>, and that evil is time squared. Einstein's error is understandable. It was 1905, he was busy, and he was not at Christmas.</p>
+      <h2><span class="n">8</span>Limitations</h2>
+      <p>We assume a spherical Santa in a vacuum. We have not treated the Boxing Day frame, in which all quantities are leftovers. The error bars on Axiom 2 are large (see Referee 2), and Axiom 4 fails for families who do not get on, for whom the equation stays unbalanced until the 27th.</p>
+
+      <h2><span class="n">9</span>Conclusion</h2>
+      <p>We have shown that <i>E</i> = <i>mc</i><sup>2</sup> was XM<sup>2</sup>AS all along, that Christmas approaches at √65/9 of the speed of light, that time is the square root of evil, and that a year of anticipation lasts <i>π</i>/2 years. Einstein's error is understandable. It was 1905, he was working in a patent office in Bern, and it was not Christmas.</p>
 
       <p class="muted" style="font-style:italic">Acknowledgements. We thank the Man Himself for the mass, Mrs Claus for remaining uncubed, Referee 2 for their patience, and an eight-year-old film critic for the peer review that actually matters.</p>
 
@@ -268,22 +315,22 @@ aside.ref .rep { display: block; color: #1f4e8c; margin-top: 4px; }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=8"></script>
+<script src="/xmas/xmas.js?v=9"></script>
 <script>
 (() => {
 "use strict";
 const $ = s => document.querySelector(s);
 
-/* Experiment 1: Lorentz-contract the word */
-const word = $("#lwWord");
+/* Experiment 1: Lorentz-contract the word (Proposition 2: XMAS at β = √65/9) */
+const word = $("#lwWord"), BETA_XMAS = Math.sqrt(65) / 9;
 function lorentz() {
   const b = +$("#beta").value, k = Math.sqrt(1 - b * b), L = 9 * k;
-  $("#betaOut").textContent = `${b.toFixed(3)} c`;
+  $("#betaOut").textContent = b.toFixed(3);
   $("#lenOut").textContent = `${L.toFixed(2)} letters`;
-  if (L <= 4.0001) {
+  if (b >= BETA_XMAS - 5e-4) {
     word.textContent = "XMAS"; word.classList.add("xm");
-    word.style.transform = `scaleX(${Math.max(.25, L / 4).toFixed(3)})`;
-    $("#lenOut").textContent += L > 3.9 ? " · XMAS!" : " · still XMAS";
+    word.style.transform = `scaleX(${Math.min(1, L / 4).toFixed(3)})`;
+    if (Math.abs(b - BETA_XMAS) < .002) $("#lenOut").textContent = "4 letters: XMAS (β = √65/9)";
   } else {
     word.textContent = "CHRISTMAS"; word.classList.remove("xm");
     word.style.transform = `scaleX(${k.toFixed(3)})`;
@@ -292,24 +339,27 @@ function lorentz() {
 $("#beta").addEventListener("input", lorentz);
 lorentz();
 
-/* Experiment 2: time dilation of Advent */
+/* Experiment 2: Theorem 6, T(D) = 365 (π/2 + arcsin(D/365 − 1)) */
+const T = D => 365 * (Math.PI / 2 + Math.asin(D / 365 - 1));
+const gamma = d => { const x = d / 365; return 1 / Math.sqrt(x * (2 - x)); };
+const span = n => n >= 365 ? `${(n / 365).toFixed(2)} years` : n >= 60 ? `${(n / 30.44).toFixed(1)} months` : `${n.toFixed(1)} days`;
 function advent() {
-  const d = +$("#sleeps").value, b = 1 - d / 365, g = 1 / Math.sqrt(1 - b * b);
-  $("#sleepsOut").textContent = d;
-  let total = 0; for (let i = 1; i <= d; i++) { const bi = 1 - i / 365; total += 1 / Math.sqrt(1 - bi * bi); }
-  const fmt = n => n >= 60 ? `${(n / 30.4).toFixed(1)} months` : `${n.toFixed(1)} days`;
-  $("#feels").textContent = `Each day feels like ${fmt(g)}.`;
-  $("#feels2").textContent = `The whole wait feels like ${fmt(total)}. (γ = ${g.toFixed(2)})`;
+  const D = +$("#sleeps").value;
+  $("#sleepsOut").textContent = D;
+  $("#feels").textContent = `The wait feels like ${span(T(D))}.`;
+  $("#feels2").textContent = D === 365
+    ? `That is π/2 years exactly (Corollary 7). Tonight's sleep alone feels like ${span(gamma(D))}.`
+    : `Tonight's sleep alone feels like ${span(gamma(D))} (γ = ${gamma(D).toFixed(2)}).`;
 }
 $("#sleeps").addEventListener("input", advent);
 advent();
 
-/* Experiment 3: length of Christmas Day by age */
+/* Experiment 3: Proposition 8 */
 function day() {
-  const a = +$("#age").value, b = a / 90, h = 24 * Math.sqrt(Math.max(0, 1 - b * b));
+  const a = +$("#age").value, h = 24 * Math.sqrt(Math.max(0, 1 - a * a / 8100));
   $("#ageOut").textContent = a;
-  const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
-  $("#dayLen").textContent = `Christmas Day lasts ${hh}h ${String(mm).padStart(2, "0")}m.`;
+  const hh = Math.floor(h), mm = Math.round((h - hh) * 60) % 60;
+  $("#dayLen").textContent = `Christmas Day lasts ${hh + (Math.round((h - hh) * 60) === 60 ? 1 : 0)}h ${String(mm).padStart(2, "0")}m.`;
 }
 $("#age").addEventListener("input", day);
 day();

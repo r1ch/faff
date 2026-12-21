@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/xmas/xmas.css?v=8">
+<link rel="stylesheet" href="/xmas/xmas.css?v=9">
 <style>
 /* ---------- Hero ---------- */
 header.hero { padding: 18px 0 34px; text-align: center; }
@@ -147,6 +147,10 @@ header.hero { padding: 18px 0 34px; text-align: center; }
 .card dt.no { background: transparent; color: var(--red); border: 1px solid rgba(224,65,75,.5); line-height: 20px; }
 .card dd { margin: 0; font-size: 14px; color: var(--paper-dim); }
 .card dd strong { color: var(--paper); font-weight: 600; }
+.card dt.ears-dt { background: rgba(255,194,61,.16); border: 1px solid rgba(255,194,61,.45); display: grid; place-items: center; height: 22px; }
+.card dt.ears-dt.hard { background: rgba(224,65,75,.16); border-color: rgba(224,65,75,.55); }
+.card dt.ears-dt svg { width: 15px; height: 15px; }
+.rulings .ears { margin: 0 2px; }
 .stamp {
   display: inline-block; vertical-align: middle; margin-left: 10px; position: relative; top: -1px;
   font: 800 10px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase;
@@ -269,6 +273,7 @@ header.hero { padding: 18px 0 34px; text-align: center; }
         <p><strong>Feature films only.</strong> A 26-minute special can be lovely and still not qualify.</p>
         <p><strong>Saved means saved for somebody.</strong> One child's Christmas counts as much as the whole world's.</p>
         <p><strong>It's at Christmas</strong> if the climax is. A Christmas prologue isn't enough.</p>
+        <p class="ears-rule"><strong>Little ears</strong> <span class="ears back" data-hat><b>?</b></span> marks films where someone says Santa isn't real, so a parent can be ready. Amber: the film wins the belief back. <span class="ears hard" data-hat><b>?</b></span> Red: it doesn't.</p>
         <p><strong>Why squared?</strong> Because E = mc². The court's physics division has <a href="/xmas/physics/">a paper on it</a>, which has not survived peer review.</p>
         <p><strong>Why not cubed?</strong> Mrs Claus would be the third M. No film has made her the lead yet. The court is waiting.</p>
       </div>
@@ -342,14 +347,15 @@ header.hero { padding: 18px 0 34px; text-align: center; }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=8"></script>
+<script src="/xmas/xmas.js?v=9"></script>
 <script>
 (() => {
 "use strict";
-const { CRIT, KEYS, BASE, FILMS, lists, VERDICT, label, $, esc, bulb } = XMAS;
+const { CRIT, KEYS, BASE, FILMS, lists, label, $, esc, bulb } = XMAS;
 
 /* ---- Hero ---- */
 XMAS.wire($("#heroWire"));
+document.querySelectorAll("[data-hat]").forEach(e => e.insertAdjacentHTML("afterbegin", XMAS.HAT));
 XMAS.mnemonic($("#mn"), $("#mnCap"));
 $("#heroStats").innerHTML = [
   [lists.xmas.length, "are XMAS"],
@@ -392,6 +398,7 @@ function card(f, i) {
     rows.push(row("S", "Saved.", f.v));
     rows.push(f.sq ? row("2", "The Man Himself.", f.s) : row("2", "No Santa.", f.s, true));
   }
+  if (f.ears) rows.push(`<div><dt class="ears-dt ${f.ears.back ? "back" : "hard"}">${XMAS.HAT}</dt><dd><strong>Little ears${f.ears.back ? "" : ", and it's not pulled back"}.</strong> ${esc(f.ears.n)}</dd></div>`);
   const hook = f.bench ? f.f.split(". ")[0] + "." : f.j;
   return `
   <article class="card ${f.sq ? "is-sq" : ""} ${f.bench ? "benched" : ""} ${open ? "open" : ""}" style="--i:${Math.min(i, 14) * 35}ms" data-id="${f.id}">
@@ -399,7 +406,7 @@ function card(f, i) {
       <div class="row1">
         <div>
           <h3>${esc(f.t)}</h3>
-          <span class="year">${f.y}${f.sq && state.tab === "xmas" ? '<span class="stamp">XM²AS</span>' : ""}</span>
+          <span class="year">${f.y}${f.sq && state.tab === "xmas" ? '<span class="stamp">XM²AS</span>' : ""}${XMAS.ears(f)}</span>
         </div>
         <span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </div>

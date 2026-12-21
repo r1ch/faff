@@ -50,12 +50,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/xmas/xmas.css?v=8">
+<link rel="stylesheet" href="/xmas/xmas.css?v=9">
 <style>
 header.hero { padding: 26px 0 30px; text-align: center; }
 .hero h1 { font-size: clamp(40px, 8.6vw, 96px); margin-bottom: 22px; }
-.hero h1 .roast { font-style: italic; font-weight: 400; color: var(--gold); }
-.hero h1 .star { font-style: italic; font-weight: 400; color: #fff1c9; text-shadow: 0 0 30px rgba(255,241,201,.35); }
+.hero h1 .w1 { font-style: italic; font-weight: 400; color: #fff1c9; text-shadow: 0 0 30px rgba(255,241,201,.35); }
+.hero h1 .w2 { font-style: italic; font-weight: 400; color: var(--gold); }
 .hero .lede { margin-bottom: 30px; }
 .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 640px; margin: 30px auto 0; }
 .level {
@@ -95,19 +95,19 @@ header.hero { padding: 26px 0 30px; text-align: center; }
 .scene #win { transition: fill .8s ease, filter .8s ease; }
 .scene .smoke { opacity: 0; }
 .scene.done .guide .spin { animation: spin 8s linear infinite; transform-box: fill-box; transform-origin: center; }
-.scene.roasted .smoke { opacity: 1; }
-.scene.roasted .smoke circle { animation: puff 3.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-.scene.roasted .smoke circle:nth-child(2) { animation-delay: 1.05s; }
-.scene.roasted .smoke circle:nth-child(3) { animation-delay: 2.1s; }
+.scene.purist .smoke { opacity: 1; }
+.scene.purist .smoke circle { animation: puff 3.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.scene.purist .smoke circle:nth-child(2) { animation-delay: 1.05s; }
+.scene.purist .smoke circle:nth-child(3) { animation-delay: 2.1s; }
 .scene .sleigh { opacity: 0; }
-.scene.roasted .sleigh { opacity: 1; animation: fly 6s linear infinite; }
+.scene.purist .sleigh { opacity: 1; animation: fly 6s linear infinite; }
 .scene.lost .guide { opacity: .25; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes puff { 0% { transform: translate(0, 0) scale(.4); opacity: .7; } 100% { transform: translate(14px, -38px) scale(1.6); opacity: 0; } }
 @keyframes fly { 0% { transform: translate(-160px, 0); } 100% { transform: translate(820px, -40px); } }
 @media (prefers-reduced-motion: reduce) {
   .scene .walkers, .scene .guide, .scene #trailReveal { transition: none; }
-  .scene.done .guide .spin, .scene.roasted .smoke circle, .scene.roasted .sleigh { animation: none; }
+  .scene.done .guide .spin, .scene.purist .smoke circle, .scene.purist .sleigh { animation: none; }
 }
 .desk { padding: clamp(18px, 3.5vw, 30px); border-top: 1px solid var(--line); display: grid; gap: 18px; }
 .desk .film-in { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -222,7 +222,7 @@ header.hero { padding: 26px 0 30px; text-align: center; }
 <header class="hero">
   <div class="wrap">
     <div class="kicker">The faffi.ng school of Christmas</div>
-    <h1>Get to <span class="star">XMAS</span>.<br>Then <span class="roast">square it</span>.</h1>
+    <h1>Get to <span class="w1">XMAS</span>.<br>Then <span class="w2">square it</span>.</h1>
     <p class="lede">Two levels. The XMAS test is four questions: just follow the star, like the wise men. Then the ROAST, the real modern deal: the Man Himself or nothing, and an exam at the end.</p>
     <div class="mn" id="mn"></div>
     <div class="mn-caption" id="mnCap">
@@ -305,8 +305,8 @@ header.hero { padding: 26px 0 30px; text-align: center; }
         </svg>
         <div class="desk">
           <div class="film-in">
-            <label for="starFilm">Which film?</label>
-            <input id="starFilm" type="text" placeholder="Any film (optional)" autocomplete="off">
+            <label for="journeyFilm">Which film?</label>
+            <input id="journeyFilm" type="text" placeholder="Any film (optional)" autocomplete="off">
           </div>
           <div class="steps" id="steps"></div>
           <div class="qcard" id="qcard" aria-live="polite"></div>
@@ -336,11 +336,11 @@ header.hero { padding: 26px 0 30px; text-align: center; }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=8"></script>
+<script src="/xmas/xmas.js?v=9"></script>
 <script>
 (() => {
 "use strict";
-const { CRIT, KEYS, BASE, FILMS, lists, VERDICT, label, $, esc, bulb } = XMAS;
+const { CRIT, KEYS, BASE, FILMS, lists, VERDICT, $, esc, bulb } = XMAS;
 
 XMAS.mnemonic($("#mn"), $("#mnCap"));
 
@@ -382,9 +382,8 @@ const trailLen = trail.getTotalLength();
 trail.style.strokeDasharray = `${trailLen}px ${trailLen}px`;
 trail.style.strokeDashoffset = `${trailLen}px`;
 const TRAIL_AT = [1, .78, .52, .27, 0];
-// questions in the order of the word
-const ORDER = BASE;
-const STARQ = {
+// one question per letter, in the order of the word
+const QUESTION = {
   X: n => `In ${n}, is Christmas threatened?`,
   M: n => `Does anyone in ${n} say “Christmas”?`,
   A: n => `Is ${n} set at Christmas?`,
@@ -398,39 +397,39 @@ function moveTo(i) {
   $("#walkers").style.transform = `translate(${WALK[i]}px, 0)`;
   trail.style.strokeDashoffset = `${trailLen * TRAIL_AT[i]}px`;
 }
-function filmName() { const v = $("#starFilm").value.trim(); return v ? `“${v}”` : "your film"; }
+function filmName() { const v = $("#journeyFilm").value.trim(); return v ? `“${v}”` : "your film"; }
 const cap = s => s[0].toUpperCase() + s.slice(1);
 function steps() {
   const n = st.phase === "ask" || st.phase === "lost" ? st.step : 4;
-  $("#steps").innerHTML = ORDER.map((k, i) => k === "M" && st.phase === "sq" ? bulb("2", true)
+  $("#steps").innerHTML = BASE.map((k, i) => k === "M" && st.phase === "sq" ? bulb("2", true)
       : bulb(k, i < n, st.phase === "lost" && i === st.step ? "fail" : "")).join("") +
     `<span class="lbl">${st.phase === "ask" ? `Question ${st.step + 1} of 4` : st.phase === "lost" ? "Lost" : st.phase === "sq" ? "XM²AS" : "XMAS"}</span>`;
 }
 function court() {
-  const v = $("#starFilm").value.trim().toLowerCase();
+  const v = $("#journeyFilm").value.trim().toLowerCase();
   if (v.length < 3) return "";
   const f = FILMS.find(f => f.t.toLowerCase() === v) || (v.length >= 4 && FILMS.find(f => f.t.toLowerCase().includes(v)));
   if (!f) return "";
-  const word = { xmas: "XMAS", sq: "XM²AS", bench: "on the Bench" }[f.verdict];
-  return `<p style="margin-top:10px;font-size:13.5px;color:var(--muted)">The court ruled <em>${esc(f.t)}</em> (${f.y}) ${word}. <a href="/xmas/#${f.verdict}">See the ruling</a></p>`;
+  const ruling = f.bench ? "on the Bench" : VERDICT[f.verdict];
+  return `<p style="margin-top:10px;font-size:13.5px;color:var(--muted)">The court ruled <em>${esc(f.t)}</em> (${f.y}) ${ruling}. <a href="/xmas/#${f.verdict}">See the ruling</a></p>`;
 }
-function renderStar() {
+function renderJourney() {
   const done = ["xmas", "sq", "plain"].includes(st.phase);
   scene.classList.toggle("lost", st.phase === "lost");
   scene.classList.toggle("done", done);
-  scene.classList.toggle("roasted", st.phase === "sq");
+  scene.classList.toggle("purist", st.phase === "sq");
   $("#win").setAttribute("fill", done ? "#ffd27a" : "#2a3a35");
   $("#winGlow").setAttribute("opacity", done ? 1 : 0);
   const q = $("#qcard");
   let html;
   if (st.phase === "ask") {
-    const k = ORDER[st.step];
+    const k = BASE[st.step];
     html = `<div style="--c:var(--k-${k})"><div class="qk">${k} · ${esc(CRIT[k].w)}</div>
-      <h3>${esc(STARQ[k](filmName()))}</h3>
+      <h3>${esc(QUESTION[k](filmName()))}</h3>
       <p>${esc(HINT[k])}</p></div>
       <div class="answers" style="margin-top:16px"><button class="btn yes" data-a="yes">Yes</button><button class="btn no" data-a="no">No</button></div>`;
   } else if (st.phase === "lost") {
-    const k = ORDER[st.step];
+    const k = BASE[st.step];
     html = `<div class="verdict red">Lost in the desert.</div>
       <p>${cap(filmName())} fails <b style="color:var(--k-${k})">${k}</b> (${esc(CRIT[k].w)}). The star goes out. It's just a film that happens in December.</p>${court()}
       <div class="answers" style="margin-top:16px"><button class="btn" data-a="again">Try another film</button><a class="btn gold" href="#roast">On to the ROAST →</a></div>`;
@@ -460,16 +459,16 @@ $("#qcard").addEventListener("click", e => {
   else if (a === "no") st.phase = "lost";
   else if (a === "santa") st.phase = "sq";
   else if (a === "nosanta") st.phase = "plain";
-  else if (a === "again") { st.step = 0; st.phase = "ask"; moveTo(0); $("#starFilm").select(); }
-  renderStar();
+  else if (a === "again") { st.step = 0; st.phase = "ask"; moveTo(0); $("#journeyFilm").select(); }
+  renderJourney();
   const first = $("#qcard button"); if (first && a !== "again") first.focus({ preventScroll: true });
 });
-$("#starFilm").addEventListener("input", () => {
+$("#journeyFilm").addEventListener("input", () => {
   const h = $("#qcard h3");
-  if (st.phase === "ask" && h) h.textContent = STARQ[ORDER[st.step]](filmName());
+  if (st.phase === "ask" && h) h.textContent = QUESTION[BASE[st.step]](filmName());
 });
 moveTo(0);
-renderStar();
+renderJourney();
 
 /* ---- Level 2: the ROAST ---- */
 const NOTES = [
@@ -484,9 +483,9 @@ $("#notes").innerHTML = NOTES.map(([k, h, p]) => `<div class="note" style="--c:v
 
 const N = 10, PASS = 7;
 const CH = {
-  bench: { b: "Bench", sub: "Not a Christmas film", has: null },
-  xmas: { b: "XMAS", sub: "Christmas film, no Santa", has: k => k !== "2" },
-  sq: { b: "XM²AS", sub: "Purist: Christmas film with Santa", has: () => true },
+  bench: { b: VERDICT.bench, sub: "Not a Christmas film", has: null },
+  xmas: { b: VERDICT.xmas, sub: "Christmas film, no Santa", has: k => k !== "2" },
+  sq: { b: VERDICT.sq, sub: "Purist: Christmas film with Santa", has: () => true },
 };
 const ex = { qs: [], i: 0, score: 0, answers: [], phase: "intro" };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

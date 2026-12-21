@@ -2,14 +2,11 @@
   --night: #0b1a17;
   --night-2: #102521;
   --pine: #163a31;
-  --pine-2: #1e4a3f;
   --paper: #f6efe1;
   --paper-dim: #cfc6b4;
   --muted: #8fa59d;
   --gold: #e3b95a;
-  --gold-deep: #b88a2c;
   --red: #e0414b;
-  --red-deep: #9e1f2a;
   --line: rgba(246, 239, 225, .12);
   --line-2: rgba(246, 239, 225, .22);
   --k-X: #ff4d5a;
@@ -77,15 +74,16 @@ nav.top .links a[aria-current="page"] { background: var(--paper); color: var(--n
   place-items: center;
   width: 26px; height: 34px;
   flex: none;
+  transition: transform .5s var(--ease);
 }
-.bulb::before {
+.bulb::before { /* cap */
   content: "";
   position: absolute; top: 0; left: 50%;
   width: 10px; height: 7px; transform: translateX(-50%);
   border-radius: 2px 2px 1px 1px;
   background: linear-gradient(#5c6b66, #2b3633);
 }
-.bulb i {
+.bulb i { /* glass */
   position: absolute; top: 6px; left: 50%;
   width: 20px; height: 27px; transform: translateX(-50%);
   border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
@@ -106,14 +104,20 @@ nav.top .links a[aria-current="page"] { background: var(--paper); color: var(--n
 .bulb[data-k="A"] { --c: var(--k-A); }
 .bulb[data-k="S"] { --c: var(--k-S); }
 .bulb[data-k="2"] { --c: var(--k-2); }
-/* the purists' M: brighter than everything else on the string, and sparkling */
+/* the glow that runs along the top string, one word at a time */
+.bulb.hl { transform: translateY(2px) scale(1.14); }
+.bulb.hl i { filter: brightness(1.25) saturate(1.1); box-shadow: 0 0 14px 4px color-mix(in srgb, var(--c) 80%, transparent), 0 0 40px 12px color-mix(in srgb, var(--c) 40%, transparent); }
+.bulb.twinkle i { animation: twinkle 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes twinkle { 0%, 48%, 100% { filter: brightness(1); } 50% { filter: brightness(.55); } 54% { filter: brightness(1.15); } }
+
+/* The purists' M (key "2"): burns brighter than anything else on the string... */
 .bulb[data-k="2"].on i {
   background: radial-gradient(circle at 35% 30%, #fff, transparent 38%), linear-gradient(160deg, #fff6d0, var(--k-2) 55%, #d9a43a);
   box-shadow: 0 0 12px 4px rgba(255,226,140,.95), 0 0 34px 12px rgba(255,211,107,.6), 0 0 70px 20px rgba(255,211,107,.25);
   filter: brightness(1.2);
   animation: sparkleM 2.2s ease-in-out infinite;
 }
-/* the light it gives off forms the exponent: a glowing ² at the top right, plus one glint */
+/* ...and the light it throws off forms the exponent: a glowing ² at the top right, plus a glint */
 .bulb[data-k="2"].on i::before {
   content: "2"; position: absolute; top: -12px; right: -13px; pointer-events: none;
   font: italic 800 16px/1 var(--serif); color: #fff3c4;
@@ -126,40 +130,30 @@ nav.top .links a[aria-current="page"] { background: var(--paper); color: var(--n
   font-size: 8px; color: #fff; text-shadow: 0 0 6px #fff, 0 0 12px rgba(255,226,140,.9);
   animation: glint 1.6s ease-in-out infinite .8s;
 }
-.bulb[data-k="2"].off i::before { /* unlit: a faint, unpowered ² so the slot still reads M² */
+.bulb[data-k="2"].off i::before { /* unlit (the trial's switch): a faint, unpowered ² */
   content: "2"; position: absolute; top: -8px; right: -9px;
   font: italic 800 12px/1 var(--serif); color: rgba(246,239,225,.25);
 }
-@keyframes supGlow {
-  0%, 100% { opacity: .85; transform: scale(1); }
-  20% { opacity: 1; transform: scale(1.18); }
-  24% { opacity: .7; transform: scale(1); }
-  28% { opacity: 1; transform: scale(1.22); }
-  60% { opacity: .9; transform: scale(1.05); }
-}
-@keyframes sparkleM {
-  0%, 100% { filter: brightness(1.2); }
-  20% { filter: brightness(1.55); }
-  24% { filter: brightness(1.05); }
-  28% { filter: brightness(1.6); }
-  60% { filter: brightness(1.3); }
-}
-@keyframes glint {
-  0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
-  45% { opacity: 1; transform: scale(1.15) rotate(45deg); }
-  60% { opacity: .85; transform: scale(.9) rotate(70deg); }
-}
+@keyframes sparkleM { 0%, 100% { filter: brightness(1.2); } 20% { filter: brightness(1.55); } 24% { filter: brightness(1.05); } 28% { filter: brightness(1.6); } 60% { filter: brightness(1.3); } }
+@keyframes supGlow { 0%, 100% { opacity: .85; transform: scale(1); } 20% { opacity: 1; transform: scale(1.18); } 24% { opacity: .7; transform: scale(1); } 28% { opacity: 1; transform: scale(1.22); } 60% { opacity: .9; transform: scale(1.05); } }
+@keyframes glint { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 45% { opacity: 1; transform: scale(1.15) rotate(45deg); } 60% { opacity: .85; transform: scale(.9) rotate(70deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .bulb[data-k="2"].on i { animation: none; }
-  .bulb[data-k="2"].on i::before { animation: none; opacity: 1; }
+  .bulb, .bulb i { transition: none; }
+  .bulb.twinkle i, .bulb[data-k="2"].on i, .bulb[data-k="2"].on i::before { animation: none; }
   .bulb[data-k="2"].on i::after { animation: none; opacity: .9; }
 }
-.bulb { transition: transform .5s var(--ease); }
-.bulb.hl { transform: translateY(2px) scale(1.14); }
-.bulb.hl i { filter: brightness(1.25) saturate(1.1); box-shadow: 0 0 14px 4px color-mix(in srgb, var(--c) 80%, transparent), 0 0 40px 12px color-mix(in srgb, var(--c) 40%, transparent); }
-.bulb.twinkle i { animation: twinkle 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
-@keyframes twinkle { 0%, 48%, 100% { filter: brightness(1); } 50% { filter: brightness(.55); } 54% { filter: brightness(1.15); } }
-@media (prefers-reduced-motion: reduce) { .bulb.twinkle i { animation: none; } }
+
+/* ---------- Little ears badge ---------- */
+.ears {
+  display: inline-flex; align-items: center; gap: 3px; vertical-align: middle;
+  padding: 3px 7px 3px 5px; border-radius: 99px; margin-left: 8px;
+  font: 800 11px/1 var(--sans); letter-spacing: .02em;
+  background: rgba(255,194,61,.14); color: #ffc23d; border: 1px solid rgba(255,194,61,.45);
+}
+.ears svg { width: 15px; height: 15px; display: block; }
+.ears b { font-weight: 800; }
+.ears em { font-style: normal; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 10px; margin-left: 3px; }
+.ears.hard { background: rgba(224,65,75,.16); color: #ff7a83; border-color: rgba(224,65,75,.55); }
 
 /* ---------- Mnemonic tiles: always XMAS; for purists the M burns brighter and sparkles a ² ---------- */
 .mn {
