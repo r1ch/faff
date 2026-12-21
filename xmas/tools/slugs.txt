@@ -13,6 +13,7 @@ get-santa-2014
 the-christmas-chronicles-2018
 klaus-2019
 the-christmas-chronicles-2-2020
+a-boy-called-christmas-2021
 violent-night-2022
 red-one-2024
 that-christmas-2024
@@ -38,9 +39,14 @@ santa-claus-the-movie-1985
 lethal-weapon-1987
 edward-scissorhands-1990
 batman-returns-1992
+harry-potter-and-the-philosophers-stone-2001
 love-actually-2003
+the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe-2005
 the-holiday-2006
 rise-of-the-guardians-2012
+frozen-2013
 iron-man-3-2013
 krampus-2015
+the-star-2017
+spirited-2022
 the-holdovers-2023
