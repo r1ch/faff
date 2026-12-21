@@ -287,7 +287,7 @@ const FILMS = [
     m: "North, the Guardian of Christmas, rallies the others.",
     s: "North is Santa: Russian accent, swords, and NAUGHTY and NICE tattooed on his arms." },
   { t: "Frozen", y: 2013, c: "", bench: true,
-    f: "Fails all four. Nobody's Christmas is threatened, nobody mentions Christmas, nobody celebrates it, and nobody saves it. It's just cold. Cold is not Christmas. Let it go." },
+    f: "Fails all four. Christmas isn't threatened, mentioned, celebrated or saved. It's just cold. Cold is not Christmas. Let it go." },
   { t: "Iron Man 3", y: 2013, c: "MA", bench: true,
     f: "Fails X and S. Christmas is set dressing, plus one giant inflatable rabbit. Tony is in danger. Christmas is fine.",
     a: "Christmas in Malibu and snowy Tennessee.",
