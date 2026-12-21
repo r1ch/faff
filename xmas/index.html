@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/xmas/xmas.css?v=9">
+<link rel="stylesheet" href="/xmas/xmas.css?v=10">
 <style>
 /* ---------- Hero ---------- */
 header.hero { padding: 18px 0 34px; text-align: center; }
@@ -138,6 +138,7 @@ header.hero { padding: 18px 0 34px; text-align: center; }
 .card .chev { flex: none; width: 30px; height: 30px; border-radius: 99px; display: grid; place-items: center; border: 1px solid var(--line-2); transition: transform .3s ease, background .3s ease; margin-top: 2px; }
 .card.open .chev { transform: rotate(180deg); background: rgba(246,239,225,.08); }
 .card .hook { margin: 12px 0 0; color: var(--paper-dim); font-size: 14.5px; line-height: 1.45; }
+.card.open .hook { display: none; } /* the testimony below repeats it */
 .card .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
 .card.open .more { grid-template-rows: 1fr; }
 .card .more > div { overflow: hidden; }
@@ -347,7 +348,7 @@ header.hero { padding: 18px 0 34px; text-align: center; }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=9"></script>
+<script src="/xmas/xmas.js?v=10"></script>
 <script>
 (() => {
 "use strict";
@@ -388,16 +389,16 @@ const sortKey = t => t.replace(/^(The|A|An) /i, "");
 
 function card(f, i) {
   const open = state.open.has(f.id);
+  // Testimony: one line of evidence for every lit bulb, in the order of the word.
   const rows = [];
   const row = (k, lbl, text, no) => `<div><dt ${no ? 'class="no"' : `style="--c:var(--k-${k})"`}>${k ? label(k) : "✕"}</dt><dd><strong>${lbl}</strong> ${esc(text)}</dd></div>`;
-  if (f.bench) {
-    rows.push(row("", "Ruling.", f.f, true));
-    if (f.j) rows.push(row("X", "Threat.", f.j));
-  } else {
-    rows.push(row("X", "Threat.", f.j));
-    rows.push(row("S", "Saved.", f.v));
-    rows.push(f.sq ? row("2", "The Man Himself.", f.s) : row("2", "No Santa.", f.s, true));
+  const EVIDENCE = { X: ["eXistential threat.", "j"], M: ["Mentioned.", "m"], A: ["At Christmas.", "a"], S: ["Saved.", "v"], 2: ["The Man Himself.", "s"] };
+  if (f.bench) rows.push(row("", "Ruling.", f.f, true));
+  for (const k of KEYS) {
+    const [lbl, field] = EVIDENCE[k];
+    if (f.has(k) && f[field]) rows.push(row(k, lbl, f[field]));
   }
+  if (!f.bench && !f.sq) rows.push(row("2", "No Santa.", f.s, true));
   if (f.ears) rows.push(`<div><dt class="ears-dt ${f.ears.back ? "back" : "hard"}">${XMAS.HAT}</dt><dd><strong>Little ears${f.ears.back ? "" : ", and it's not pulled back"}.</strong> ${esc(f.ears.n)}</dd></div>`);
   const hook = f.bench ? f.f.split(". ")[0] + "." : f.j;
   return `
