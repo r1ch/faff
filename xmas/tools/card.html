@@ -40,9 +40,11 @@ h1 { position: absolute; left: 60px; right: 60px; top: 92px; margin: 0; font: 80
 .verdict.xmas { color: #3fd68a; }
 .verdict.sq { color: var(--gold); text-shadow: 0 0 24px rgba(227,185,90,.5); }
 .verdict.bench { color: #b8c73f; position: relative; text-shadow: 0 0 18px rgba(184,199,63,.35); }
-.verdict .miasma { position: absolute; left: 14%; right: 14%; bottom: calc(100% + 2px); height: 48px; display: flex; justify-content: space-around; }
-.verdict .miasma::before { content: ""; position: absolute; inset: 0 -25% -40%; background: radial-gradient(closest-side, rgba(184,199,63,.30), transparent); filter: blur(8px); }
-.verdict .miasma i { position: relative; width: 20px; height: 100%; background: currentColor; opacity: .8; transform: skewX(8deg);
+.verdict .miasma { position: absolute; left: -8%; right: -8%; bottom: calc(100% - 10px); height: 58px; display: flex; justify-content: space-around; padding: 0 22%; }
+.verdict .miasma::before, .verdict .miasma::after { content: ""; position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(184,199,63,.7), rgba(150,175,50,.32) 55%, transparent); filter: blur(12px); }
+.verdict .miasma::before { inset: 20% 0 -40%; }
+.verdict .miasma::after { inset: -25% 20% 30%; opacity: .9; }
+.verdict .miasma i { position: relative; z-index: 1; width: 20px; height: 100%; background: currentColor; opacity: .65; transform: skewX(8deg); filter: blur(2.5px);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 40'%3E%3Cpath d='M5 39C1 33 9 29 5 21S1 9 5 1' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 .verdict .miasma i:nth-child(2) { top: -14px; opacity: .6; }
 .verdict .miasma i:nth-child(3) { top: 6px; opacity: .45; }

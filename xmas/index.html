@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/xmas/xmas.css?v=11">
+<link rel="stylesheet" href="/xmas/xmas.css?v=14">
 <style>
 /* ---------- Hero ---------- */
 header.hero { padding: 18px 0 34px; text-align: center; }
@@ -64,14 +64,35 @@ section { padding: 22px 0; }
 h2 { font-size: clamp(24px, 3.6vw, 34px); }
 
 /* ---------- Criteria: one line each ---------- */
-.rules { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.rules .rule { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; padding: 14px 14px 14px 0; background: none; border: 0; border-radius: 0; overflow: visible; }
+.rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.rules .rule { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; align-content: start; padding: 14px 14px 14px 0; background: none; border: 0; border-radius: 0; overflow: visible; }
 .rules .rule + .rule { border-left: 1px solid var(--line); padding-left: 14px; }
-.rules .rule .letter { grid-row: span 2; margin: 0; font: 800 30px/1 var(--serif); color: var(--c); min-width: 1.2em; text-shadow: 0 0 12px color-mix(in srgb, var(--c) 40%, transparent); }
+.rules .rule .letter { grid-row: span 3; margin: 0; font: 800 30px/1 var(--serif); color: var(--c); min-width: 1.2em; text-shadow: 0 0 12px color-mix(in srgb, var(--c) 40%, transparent); }
 .rules .rule .letter sup { font-size: .5em; vertical-align: .9em; line-height: 0; }
 .rules .rule h3 { margin: 0; font: 650 16px/1.2 var(--serif); }
 .rules .rule p { margin: 0; color: var(--paper-dim); font-size: 13.5px; line-height: 1.4; }
-.rules .rule.purist h3::after { content: "purists"; margin-left: 6px; font: 700 9.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(227,185,90,.5); border-radius: 99px; padding: 2px 6px; vertical-align: 2px; }
+.rules .rule .purist-line { grid-column: 2; margin-top: 10px; }
+.rules .rule .aw { display: block; font: italic 500 15px/1.2 var(--serif); color: var(--paper-dim); margin-bottom: 3px; }
+.rules .rule .aw b { font-style: normal; font-weight: 800; color: var(--c); }
+.rules .rule .purist-line .aw b { color: var(--k-2); }
+.rules .rule .purist-line h3 { font-size: 14.5px; }
+.rules .rule .letter .neon { box-shadow: none !important; font-size: .72em; vertical-align: .75em; font-weight: 800; line-height: 0; margin-left: 1px; color: var(--k-2); }
+.lozenge { display: inline-block; margin-left: 6px; font: 700 9.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); border: 1px solid currentColor; border-radius: 99px; padding: 2px 6px; vertical-align: 2px; }
+/* The purists' ² and lozenge are a tired neon tube: it stutters on, hums, and drops out now and then. */
+.neon { --g: rgba(255,211,107,.9); animation: neon 6.5s linear infinite; }
+.lozenge.neon { animation-duration: 8.3s; animation-delay: -2.1s; }
+@keyframes neon {
+  0%, 100% { opacity: .18; text-shadow: none; box-shadow: none; }
+  2%, 3.5%, 6%, 9%, 13% { opacity: 1; text-shadow: 0 0 4px #fff4cf, 0 0 10px var(--g), 0 0 22px var(--g); box-shadow: 0 0 6px var(--g), inset 0 0 4px var(--g); }
+  2.8%, 5%, 7.5% { opacity: .25; text-shadow: none; box-shadow: none; }
+  11% { opacity: .55; text-shadow: 0 0 4px var(--g); box-shadow: 0 0 2px var(--g); }
+  13%, 54%, 56%, 81%, 95% { opacity: 1; text-shadow: 0 0 4px #fff4cf, 0 0 10px var(--g), 0 0 22px var(--g); box-shadow: 0 0 6px var(--g), inset 0 0 4px var(--g); }
+  55% { opacity: .3; text-shadow: none; box-shadow: none; }
+  82%, 83.5% { opacity: .2; text-shadow: none; box-shadow: none; }
+  82.7% { opacity: .9; text-shadow: 0 0 10px var(--g); box-shadow: 0 0 6px var(--g); }
+  97% { opacity: .18; text-shadow: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) { .neon { animation: none; text-shadow: 0 0 10px var(--g); } }
 @media (max-width: 900px) {
   .rules { grid-template-columns: 1fr; }
   .rules .rule, .rules .rule + .rule { border-left: 0; padding: 10px 0; }
@@ -252,14 +273,11 @@ h2 { font-size: clamp(24px, 3.6vw, 34px); }
     <div class="stage">
       <div class="mn" id="mn"></div>
       <div class="mn-caption" id="mnCap">
-        <div data-base>
+        <div data-base data-keep>
           <div class="word" style="color:var(--paper)">Four tests spell XMAS</div>
           <div class="gloss">e<b style="color:var(--k-X)">X</b>istential · <b style="color:var(--k-M)">M</b>entioned · <b style="color:var(--k-A)">A</b>t Christmas · <b style="color:var(--k-S)">S</b>aved</div>
         </div>
-        <div data-sq hidden>
-          <div class="word" style="color:var(--gold)">For the purists: M²</div>
-          <div class="gloss">The M burns twice as bright: <b style="color:var(--k-2)">M</b>entioned, and the <b style="color:var(--k-2)">M</b>an Himself</div>
-        </div>
+        <div class="gloss extra" data-sq hidden><b style="color:var(--k-2)">M²</b> and the <b style="color:var(--k-2)">M</b>an Himself, for the purists</div>
       </div>
     </div>
     <p class="lede">Look, Die Hard is a Xmas movie. You either already know this or you are wrong. What follows is a tortuous website to guide you towards the light(s).</p>
@@ -349,7 +367,7 @@ h2 { font-size: clamp(24px, 3.6vw, 34px); }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=18"></script>
+<script src="/xmas/xmas.js?v=19"></script>
 <script>
 (() => {
 "use strict";
@@ -367,11 +385,20 @@ const SHORT = {
   S: ["Christmas is saved", "Actually saved. Snow optional. Shoes optional."],
   2: ["Santa is in it", "The real one. A bloke in a Santa hat is a bloke in a hat."],
 };
-$("#rulesGrid").innerHTML = KEYS.map(k => `
-  <article class="rule ${CRIT[k].purist ? "purist" : ""}" style="--c:var(--k-${k})" title="${esc(CRIT[k].d)}">
-    <span class="letter">${k === "2" ? "M<sup>2</sup>" : k}</span>
+// The acrostic word with its letter picked out: e<b>X</b>istential, <b>M</b>entioned …
+const acro = (w, k) => esc(w).replace(k, `<b>${k}</b>`);
+// Four columns spell XMAS. The purists' rule (the Man Himself) lives under the M, as its flickering ².
+$("#rulesGrid").innerHTML = BASE.map(k => `
+  <article class="rule" style="--c:var(--k-${k})" title="${esc(CRIT[k].d)}">
+    <span class="letter">${k}${k === "M" ? '<sup class="neon">²</sup>' : ""}</span>
+    <span class="aw">${acro(CRIT[k].w, k)}</span>
     <h3>${SHORT[k][0]}</h3>
-    <p>${SHORT[k][1]}</p>
+    <p>${SHORT[k][1]}</p>${k === "M" ? `
+    <div class="purist-line" title="${esc(CRIT[2].d)}">
+      <span class="aw">+ ${acro("the Man Himself", "M")}</span>
+      <h3>${SHORT[2][0]}<span class="lozenge neon">purists</span></h3>
+      <p>${SHORT[2][1]}</p>
+    </div>` : ""}
   </article>`).join("");
 $("#n-xmas").textContent = `X·M·A·S · ${lists.xmas.length}`;
 $("#n-sq").textContent = `Purists · ${lists.sq.length}`;

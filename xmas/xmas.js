@@ -421,7 +421,8 @@ function mnemonic(host, caption, { auto = true, period = 3600 } = {}) {
   function render() {
     host.classList.toggle("sq", sq);
     if (caption) {
-      caption.querySelector("[data-base]").hidden = sq;
+      const base = caption.querySelector("[data-base]");
+      if (!base.hasAttribute("data-keep")) base.hidden = sq;   // data-keep: the base line stays and the purists' line joins it
       caption.querySelector("[data-sq]").hidden = !sq;
     }
     host.setAttribute("aria-label", sq

@@ -239,6 +239,9 @@ nav.top .links a[aria-current="page"] { background: var(--paper); color: var(--n
 .mn-caption .gloss { margin-top: 8px; color: var(--paper-dim); font-size: clamp(14px, 2vw, 16px); }
 .mn-caption .gloss b { font-weight: 700; }
 .mn-caption [hidden] { display: none; }
+/* An extra line that joins the caption: keeps its space so nothing jumps, and fades in. */
+.mn-caption .extra { margin-top: 6px; transition: opacity .4s ease; }
+.mn-caption .extra[hidden] { display: block; visibility: hidden; opacity: 0; }
 
 /* ---------- Type ---------- */
 .kicker {
@@ -315,15 +318,18 @@ footer .sig { font-family: var(--serif); font-style: italic; font-size: 18px; co
 footer a { color: var(--paper-dim); }
 footer .credit { margin-top: 14px; font-size: 13px; }
 
-/* Sprout stamps give off a whiff: three wavy lines that rise, sway and fade, over a faint green haze. */
-.miasma { position: absolute; left: 12%; right: 12%; bottom: calc(100% - 4px); height: 1.9em; display: flex; justify-content: space-around; pointer-events: none; }
-.miasma::before { content: ""; position: absolute; inset: 10% -20% -30%; background: radial-gradient(closest-side, rgba(184,199,63,.28), transparent); filter: blur(6px); animation: haze 3.6s ease-in-out infinite; }
-.miasma i { position: relative; width: .5em; height: 100%; background: currentColor; opacity: 0;
+/* Sprout stamps give off a smell: a green fog that rolls up off the stamp, with blurred wavy lines in it. */
+.miasma { position: absolute; left: -10%; right: -10%; bottom: calc(100% - 14px); height: 2.4em; display: flex; justify-content: space-around; padding: 0 22%; pointer-events: none; }
+.miasma::before, .miasma::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(184,199,63,.55), rgba(150,175,50,.25) 55%, transparent); filter: blur(10px); }
+.miasma::before { inset: 25% 0 -35%; animation: fog 5s ease-in-out infinite; }
+.miasma::after { inset: -10% 20% 30%; animation: fog 6.4s ease-in-out -2.5s infinite; }
+.miasma i { position: relative; z-index: 1; width: .5em; height: 100%; background: currentColor; opacity: 0; filter: blur(1.6px);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 40'%3E%3Cpath d='M5 39C1 33 9 29 5 21S1 9 5 1' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 40'%3E%3Cpath d='M5 39C1 33 9 29 5 21S1 9 5 1' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
   animation: whiff 3.6s ease-in infinite; }
 .miasma i:nth-child(2) { animation-delay: 1.2s; top: -.25em; }
 .miasma i:nth-child(3) { animation-delay: 2.4s; }
-@keyframes whiff { 0% { opacity: 0; transform: translateY(45%) scaleY(.5); } 30% { opacity: .8; } 100% { opacity: 0; transform: translateY(-55%) scaleY(1.15) skewX(10deg); } }
-@keyframes haze { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes whiff { 0% { opacity: 0; transform: translateY(45%) scaleY(.5); } 30% { opacity: .6; } 100% { opacity: 0; transform: translateY(-55%) scaleY(1.15) skewX(10deg); } }
+@keyframes fog { 0%, 100% { opacity: .55; transform: translate(-4%, 6%) scale(.92); } 50% { opacity: 1; transform: translate(4%, -8%) scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .miasma i, .miasma::before { animation: none; opacity: .6; } }
