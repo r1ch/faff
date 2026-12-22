@@ -9,13 +9,13 @@ eval(fs.readFileSync(path.join(root, "xmas.js"), "utf8"));
 const { FILMS } = window.XMAS;
 const V = process.argv[2] || "1";   // cache-buster for the card images
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const verdict = f => f.bench ? "on the Bench" : f.sq ? "XM²AS (a purist's Christmas film)" : "XMAS (a Christmas film)";
+const verdict = f => f.bench ? "a sprout (maybe a Christmas tradition, not a Christmas film)" : f.sq ? "XM²AS (a purist's Christmas film)" : "XMAS (a Christmas film)";
 const short = s => s.length > 190 ? s.slice(0, 187).replace(/\s+\S*$/, "") + "…" : s;
 
 for (const f of FILMS) {
   const url = `https://faffi.ng/xmas/f/${f.slug}/`;
   const img = `https://faffi.ng/xmas/f/${f.slug}/card.jpg?v=${V}`;
-  const title = `${f.t} (${f.y}): ${f.bench ? "on the Bench" : f.sq ? "XM²AS" : "XMAS"}`;
+  const title = `${f.t} (${f.y}): ${f.bench ? "a sprout" : f.sq ? "XM²AS" : "XMAS"}`;
   const desc = short(`The court rules ${f.t} ${verdict(f)}. ${f.bench ? f.f : f.j}`);
   const html = `<!DOCTYPE html>
 <html lang="en-GB">
@@ -38,7 +38,7 @@ for (const f of FILMS) {
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(`${f.t} (${f.y}): the court's ruling, ${f.bench ? "on the Bench" : f.sq ? "XM²AS" : "XMAS"}`)}">
+<meta property="og:image:alt" content="${esc(`${f.t} (${f.y}): the court's ruling, ${f.bench ? "a sprout" : f.sq ? "XM²AS" : "XMAS"}`)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">

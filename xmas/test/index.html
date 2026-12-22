@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sit the test: get to XMAS, then square it · faffi.ng</title>
-<meta name="description" content="Learn to tell a Christmas film from a film set in December. Follow the star to XMAS (four questions), then sit the eXAMS: ten films, three verdicts (Bench, XMAS or XM²AS), no conferring.">
+<meta name="description" content="Learn to tell a Christmas film from a film set in December. Follow the star to XMAS (four questions), then sit the eXAMS: ten films, three verdicts (Sprout, XMAS or XM²AS), no conferring.">
 <link rel="canonical" href="https://faffi.ng/xmas/test/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="faffi.ng">
@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/xmas/xmas.css?v=10">
+<link rel="stylesheet" href="/xmas/xmas.css?v=11">
 <style>
 header.hero { padding: 26px 0 30px; text-align: center; }
 .hero h1 { font-size: clamp(40px, 8.6vw, 96px); margin-bottom: 22px; }
@@ -176,7 +176,7 @@ header.hero { padding: 26px 0 30px; text-align: center; }
 .choice span.sub { font-size: 13px; color: var(--muted); }
 .choice .mini { display: flex; height: 26px; }
 .choice .mini .bulb { transform: scale(.7); margin: 0 -4px; transform-origin: center top; }
-.choice.c-bench b { color: #f0b3b7; }
+.choice.c-bench b { color: var(--sprout); }
 .choice.c-sq b { color: var(--gold); }
 .choice[disabled] { cursor: default; opacity: .45; }
 .choice.right { opacity: 1; border-color: var(--k-A); background: rgba(63,214,138,.12); }
@@ -336,7 +336,7 @@ header.hero { padding: 26px 0 30px; text-align: center; }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=17"></script>
+<script src="/xmas/xmas.js?v=18"></script>
 <script>
 (() => {
 "use strict";
@@ -410,7 +410,7 @@ function court() {
   if (v.length < 3) return "";
   const f = FILMS.find(f => f.t.toLowerCase() === v) || (v.length >= 4 && FILMS.find(f => f.t.toLowerCase().includes(v)));
   if (!f) return "";
-  const ruling = f.bench ? "on the Bench" : VERDICT[f.verdict];
+  const ruling = f.bench ? "a sprout" : VERDICT[f.verdict];
   return `<p style="margin-top:10px;font-size:13.5px;color:var(--muted)">The court ruled <em>${esc(f.t)}</em> (${f.y}) ${ruling}. <a href="/xmas/#${f.slug}">See the ruling</a></p>`;
 }
 function renderJourney() {
@@ -483,7 +483,7 @@ $("#notes").innerHTML = NOTES.map(([k, h, p]) => `<div class="note" style="--c:v
 
 const N = 10, PASS = 7;
 const CH = {
-  bench: { b: VERDICT.bench, sub: "Not a Christmas film", has: null },
+  bench: { b: VERDICT.bench, sub: "A Christmas tradition, maybe. Not a Christmas film", has: null },
   xmas: { b: VERDICT.xmas, sub: "Christmas film, no Santa", has: k => k !== "2" },
   sq: { b: VERDICT.sq, sub: "Purist: Christmas film with Santa", has: () => true },
 };
@@ -509,7 +509,7 @@ function examHTML() {
   if (ex.phase === "intro") return `
     <div class="intro-exam">
       <h3>The eXAMS</h3>
-      <p>Ten films. For each one, rule: Bench, XMAS or XM²AS. You need ${PASS} to pass. Films come from the court's own rulings, so there is a right answer.</p>
+      <p>Ten films. For each one, rule: Sprout, XMAS or XM²AS. You need ${PASS} to pass. Films come from the court's own rulings, so there is a right answer.</p>
       <div class="rules-mini"><span><b>10</b>films</span><span><b>3</b>verdicts</span><span><b>${PASS}</b>to pass</span><span><b>0</b>conferring</span></div>
       <button class="btn gold" data-x="start">Turn over your paper</button>
     </div>`;
@@ -536,7 +536,7 @@ function examHTML() {
   if (ans) {
     const why = f.bench ? f.f : f.sq ? `All five lit, M squared. The Man Himself: ${f.s}` : `X, M, A and S, but the M stays single. ${f.s}`;
     reveal = `<div class="reveal">
-      <div class="head"><span class="res ${ans.ok ? "ok" : "bad"}">${ans.ok ? "Correct." : `No. It's ${f.verdict === "bench" ? "on the Bench" : CH[f.verdict].b}.`}</span>
+      <div class="head"><span class="res ${ans.ok ? "ok" : "bad"}">${ans.ok ? "Correct." : `No. It's ${f.verdict === "bench" ? "a sprout" : CH[f.verdict].b}.`}</span>
       <span class="bulbs">${XMAS.word(f.has, k => f.bench && !f.has(k) ? "fail" : "")}</span></div>
       <p>${esc(why)}</p>
       <button class="btn gold next" data-x="next">${ex.i === N - 1 ? "See your grade" : "Next film →"}</button>
@@ -544,7 +544,7 @@ function examHTML() {
   }
   return `<div class="top">${pips}<span class="score-live">Film ${ex.i + 1} of ${N} · ${ex.score} right</span></div>
     <h3 class="film">${esc(f.t)}</h3><div class="yr">${f.y}</div>
-    <p class="prompt">Bench, XMAS or XM²AS?</p>
+    <p class="prompt">Sprout, XMAS or XM²AS?</p>
     <div class="choices">${choices}</div>${reveal}`;
 }
 function renderExam(focus) {

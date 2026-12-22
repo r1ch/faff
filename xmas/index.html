@@ -18,7 +18,7 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://faffi.ng/xmas/">
 <meta property="og:title" content="Is it a Christmas film? XMAS, or XM²AS.">
-<meta property="og:description" content="eXistential threat, Mentioned, At Christmas, Saved: that's XMAS. Put the Man Himself in it and the M is squared. Die Hard is XMAS. Love Actually is on the bench.">
+<meta property="og:description" content="eXistential threat, Mentioned, At Christmas, Saved: that's XMAS. Put the Man Himself in it and the M is squared. Die Hard is XMAS. Love Actually is a sprout.">
 <meta property="og:image" content="https://faffi.ng/xmas/og.jpg?v=5">
 <meta property="og:image:secure_url" content="https://faffi.ng/xmas/og.jpg?v=5">
 <meta property="og:image:type" content="image/jpeg">
@@ -50,7 +50,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/xmas/xmas.css?v=10">
+<link rel="stylesheet" href="/xmas/xmas.css?v=11">
 <style>
 /* ---------- Hero ---------- */
 header.hero { padding: 18px 0 34px; text-align: center; }
@@ -113,7 +113,7 @@ h2 { font-size: clamp(24px, 3.6vw, 34px); }
 .tab[aria-selected="true"] { background: var(--paper); color: var(--night); }
 .tab[aria-selected="true"] span:not(.tw) { color: #55605b; }
 .tab.sq[aria-selected="true"] { background: linear-gradient(135deg, #f3d48a, var(--gold)); }
-.tab.bench[aria-selected="true"] { background: #e9d9d6; }
+.tab.bench[aria-selected="true"] { background: #e2eabb; }
 .tools { display: flex; gap: 8px; margin-top: 10px; }
 .search { flex: 1; min-width: 0; position: relative; }
 .search input {
@@ -184,7 +184,7 @@ h2 { font-size: clamp(24px, 3.6vw, 34px); }
   padding: 4px 6px 3px; transform: rotate(-5deg); opacity: .9;
 }
 .card.is-sq { border-color: rgba(227,185,90,.28); background: linear-gradient(180deg, rgba(227,185,90,.09), rgba(246,239,225,.02)); }
-.card.benched { background: linear-gradient(180deg, rgba(224,65,75,.07), rgba(246,239,225,.02)); }
+.card.benched { background: linear-gradient(180deg, rgba(184,199,63,.08), rgba(246,239,225,.02)); }
 .empty { padding: 40px 0; text-align: center; color: var(--muted); font-family: var(--serif); font-size: 20px; }
 
 /* ---------- Trial ---------- */
@@ -222,14 +222,14 @@ h2 { font-size: clamp(24px, 3.6vw, 34px); }
 .big-stamp {
   display: inline-block; font: 800 clamp(22px, 4vw, 32px)/1.05 var(--serif); letter-spacing: -.01em;
   padding: 18px 22px; border-radius: 14px; border: 3px solid currentColor; transform: rotate(-4deg);
-  color: var(--muted); max-width: 100%; transition: color .3s ease;
+  color: var(--muted); max-width: 100%; transition: color .3s ease; position: relative;
 }
 .big-stamp.slam { animation: slam .45s cubic-bezier(.2,1.6,.4,1); }
 @keyframes slam { 0% { transform: rotate(-4deg) scale(1.5); opacity: 0; } 100% { transform: rotate(-4deg) scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .big-stamp.slam { animation: none; } }
 .big-stamp.xmas { color: var(--k-A); }
 .big-stamp.sq { color: var(--gold); text-shadow: 0 0 24px rgba(227,185,90,.45); }
-.big-stamp.no { color: var(--red); }
+.big-stamp.no { color: var(--sprout); }
 .verdict-box p { color: var(--paper-dim); font-size: 14.5px; max-width: 340px; margin: 18px auto 0; min-height: 3em; }
 .verdict-box .match { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .verdict-box .match a { color: var(--gold); cursor: pointer; }
@@ -300,7 +300,7 @@ h2 { font-size: clamp(24px, 3.6vw, 34px); }
         <div class="tabs" role="tablist" aria-label="Lists">
           <button class="tab" role="tab" id="tab-xmas" data-tab="xmas" aria-controls="panel"><span class="tw">XMAS</span><span id="n-xmas"></span></button>
           <button class="tab sq" role="tab" id="tab-sq" data-tab="sq" aria-controls="panel"><span class="tw">XM²AS</span><span id="n-sq"></span></button>
-          <button class="tab bench" role="tab" id="tab-bench" data-tab="bench" aria-controls="panel"><span class="tw">Bench</span><span id="n-bench"></span></button>
+          <button class="tab bench" role="tab" id="tab-bench" data-tab="bench" aria-controls="panel"><span class="tw">Sprouts</span><span id="n-bench"></span></button>
         </div>
         <div class="tools">
           <label class="search">
@@ -349,7 +349,7 @@ h2 { font-size: clamp(24px, 3.6vw, 34px); }
   </div>
 </footer>
 
-<script src="/xmas/xmas.js?v=17"></script>
+<script src="/xmas/xmas.js?v=18"></script>
 <script>
 (() => {
 "use strict";
@@ -380,11 +380,11 @@ $("#n-bench").textContent = `Failed · ${lists.bench.length}`;
 /* ---- Board ---- */
 const state = { tab: "xmas", q: "", sort: "year", open: new Set() };
 const SORTS = { year: "By year", title: "A–Z" };
-const TABNAME = { xmas: "XMAS", sq: "XM²AS", bench: "the Bench" };
+const TABNAME = { xmas: "XMAS", sq: "XM²AS", bench: "Sprouts" };
 const INTRO = {
   xmas: { need: k => k !== "2", text: "All four lit. Die Hard is here, obviously. A gold stamp means it's XM²AS too." },
   sq: { need: () => true, text: "All five lit, Santa included. Die Hard isn't here: no Santa. Nobody's perfect." },
-  bench: { need: null, text: "Films people swear are Christmas films. You either already know this or you are wrong. Tap one to see why." },
+  bench: { need: null, text: "Sprouts: there every Christmas, nobody's favourite. Maybe a Christmas tradition. Not a Christmas film. You either already know this or you are wrong. Tap one to see why." },
 };
 const sortKey = t => t.replace(/^(The|A|An) /i, "");
 
@@ -565,7 +565,7 @@ function judge() {
   const [cls, stamp, text] = lit.size ? R : ["", "Awaiting evidence", "Light the bulbs on the left."];
   const el = $("#vStamp");
   el.className = "big-stamp " + cls;
-  el.textContent = stamp;
+  el.innerHTML = esc(stamp) + (cls === "no" ? XMAS.MIASMA : "");
   if (stamp !== lastVerdict && lit.size) { el.classList.remove("slam"); void el.offsetWidth; el.classList.add("slam"); }
   lastVerdict = stamp;
   $("#vText").textContent = text;

@@ -17,7 +17,7 @@ const BASE = ["X", "M", "A", "S"];
 const label = k => k === "2" ? "M²" : k;
 
 // c = tests passed. Evidence per lit bulb: j = the threat (X), m = who says “Christmas” (M), a = when it is set (A),
-// v = how it is saved (S), s = the Santa ruling (M²); f = why it is on the bench. Checked against plot summaries, 2026-12-21.
+// v = how it is saved (S), s = the Santa ruling (M²); f = why it is a sprout. Checked against plot summaries, 2026-12-21.
 const FILMS = [
   // ---- XM²AS: all five ----
   { t: "Miracle on 34th Street", y: 1947, c: "XMAS2",
@@ -233,7 +233,7 @@ const FILMS = [
     m: "The Whos sing “Welcome Christmas”. Quite a lot.",
     s: "Same Grinch, same suit, same ruling. Still green." },
 
-  // ---- The Bench ----
+  // ---- Sprouts (bench: true): maybe a Christmas tradition, not a Christmas film ----
   { t: "The Great Escape", y: 1963, c: "", bench: true,
     f: "Fails all four. It's on telly every Christmas, which makes it a tradition, not a Christmas film. The only party is the Fourth of July." },
   { t: "Trading Places", y: 1983, c: "XMA", bench: true,
@@ -348,7 +348,9 @@ const lists = {
   sq: FILMS.filter(f => f.sq),
   bench: FILMS.filter(f => f.bench),
 };
-const VERDICT = { xmas: "XMAS", sq: "XM²AS", bench: "Bench" };
+const VERDICT = { xmas: "XMAS", sq: "XM²AS", bench: "Sprout" };
+// A sprout's stamp gives off a whiff. Three wavy lines rising from it (CSS .miasma in xmas.css).
+const MIASMA = '<span class="miasma" aria-hidden="true"><i></i><i></i><i></i></span>';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -488,5 +490,5 @@ function snow() {
   document.addEventListener("visibilitychange", () => document.hidden ? cancelAnimationFrame(raf) : go());
 }
 
-window.XMAS = { CRIT, KEYS, BASE, FILMS, lists, VERDICT, label, $, esc, bulb, word, ears, HAT, wire, mnemonic, snow };
+window.XMAS = { CRIT, KEYS, BASE, FILMS, lists, VERDICT, MIASMA, label, $, esc, bulb, word, ears, HAT, wire, mnemonic, snow };
 })();
