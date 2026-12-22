@@ -7,7 +7,7 @@
 // Key "2" is that second M.
 const CRIT = {
   X: { w: "eXistential", t: "Christmas is threatened", d: "Real jeopardy: something could ruin Christmas, for one child or the whole planet. A burnt sprout does not count." },
-  M: { w: "Mentioned", t: "Someone says “Christmas”", d: "Someone says it out loud, by name. Not “the holidays”. Not “Yuletide”. Not “the festive period”. Christmas." },
+  M: { w: "Mentioned", t: "Someone says “Christmas”", d: "Someone says “Christmas” out loud, by name. Hanukkah and Kwanzaa are great too; they just need their own court." },
   A: { w: "At Christmas", t: "Set at Christmas", d: "It happens at or around Christmas, and the big finish does too. A tree in the corner of one scene is not enough." },
   S: { w: "Saved", t: "Christmas is saved", d: "Actually saved. The threat is beaten and Christmas goes ahead. Snow optional, but strongly recommended." },
   2: { w: "The Man Himself", t: "Santa is in it (purists only)", d: "For the purists. The real Santa, on screen. Not a bloke in a suit. (Yes, “man”. We tried every other M. Apologies to Mrs Claus.)", purist: true },
