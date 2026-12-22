@@ -234,6 +234,8 @@ const FILMS = [
     s: "Same Grinch, same suit, same ruling. Still green." },
 
   // ---- The Bench ----
+  { t: "The Great Escape", y: 1963, c: "", bench: true,
+    f: "Fails all four. It's on telly every Christmas, which makes it a tradition, not a Christmas film. The only party is the Fourth of July." },
   { t: "Trading Places", y: 1983, c: "XMA", bench: true,
     j: "Louis hits rock bottom at Christmas, in a filthy Santa suit, eating salmon through the beard.",
     f: "Fails S. Christmas is where everything goes wrong. It gets put right on New Year's Eve, which is a different holiday. Check a calendar.",
